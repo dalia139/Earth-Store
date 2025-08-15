@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart Panel</title>
+    <link rel="stylesheet" href="about.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div>
+      <nav class="navbar">
+        <a class="brand" href="#">Earth Store</a>
+        <ul class="nav-items">
+          <li><a id="font" href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Contact</a></li>
+          <li>
+            <a id="openCart" href=""
+              ><i class="fa-solid fa-bag-shopping"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#"><i class="fa-solid fa-user"></i></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <aside class="cart" id="cartPanel">
+      <header class="cart__header">
+        <h2 class="cart__title">Shopping Cart</h2>
+        <button class="cart__close" id="closeCart">✕</button>
+      </header>
+
+      <section class="cart__items">
+        <article class="item">
+          <img class="item__thumb" src="postcard.jpg" alt="Postcard V1" />
+          <div class="item__body">
+            <h3 class="item__title">Postcard V1</h3>
+            <p class="item__meta">2 × $23.99</p>
+          </div>
+          <button class="item__remove">✕</button>
+        </article>
+      </section>
+
+      <footer class="cart__footer">
+        <div class="subtotal">
+          <span>Subtotal:</span>
+          <span>$47.98</span>
+        </div>
+        <button class="btn">VIEW CART</button>
+        <button class="btn">CHECKOUT</button>
+      </footer>
+    </aside>
+
+    <script>
+      const openBtn = document.getElementById("openCart");
+      const closeBtn = document.getElementById("closeCart");
+      const cartPanel = document.getElementById("cartPanel");
+
+      openBtn.addEventListener("click", (prevent) => {
+        prevent.preventDefault();
+        cartPanel.classList.add("open");
+      });
+
+      closeBtn.addEventListener("click", () => {
+        cartPanel.classList.remove("open");
+      });
+    </script>
+  </body>
+</html>
