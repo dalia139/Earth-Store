@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us — Earth Store</title>
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --accent:#1f8f74;
+      --muted:#6b7280;
+      --radius:12px;
+      --maxw:auto;
+      --gap:24px;
+      --page-padding:88px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#111827;
+      line-height:1.45;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:0 var(--page-padding);
+    }
+
+    header.site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:20px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+    }
+    .brand .logo{
+      width:56px;height:56px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(31,31,31,0.06);
+      font-weight:700;color:var(--accent);font-size:18px
+    }
+    .brand h1{font-size:18px;margin:0}
+
+    .hero{
+      position:relative;
+      height:500px;
+      background-image:url('/hero2.jpg');
+      background-size:cover;
+      background-position:center;
+      border-radius:var(--radius);
+      margin-bottom:var(--gap);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      top:0;left:0;right:0;bottom:0;
+      background:rgba(0,0,0,0.4);
+      border-radius:var(--radius);
+    }
+    .hero-text{
+      position:relative;
+      color:#34e3a3;
+      text-align:center;
+      max-width:500px;
+      padding:0 20px;
+    }
+    .hero-text h2{margin:0 0 10px;font-size:90px; font-weight: 500;}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    @media (max-width:1080px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 8px 30px rgba(12,15,20,0.06);
+    }
+
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+    @media (max-width:560px){form .row{grid-template-columns:1fr}}
+
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input[type=text], input[type=email], textarea{
+      width:100%;padding:12px 14px;border-radius:10px;border:1px solid #e6e9ee;background:#fff;font-size:14px;resize:vertical
+    }
+    textarea{min-height:120px}
+
+    .actions{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+    button.primary{
+      background:var(--accent);color:white;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer
+    }
+    .contact-info{display:flex;flex-direction:column;gap:20px;font-size: 20px;}
+    .info-row{display:flex;gap:15px;align-items:flex-start;}
+    .info-row .meta{font-size:16px}
+    .meta strong{display:block}
+
+
+
+  </style>
+</head>
+<body>
+  
+<!-- hero -->
+  <section class="hero" aria-labelledby="contact-heading">
+    <div class="hero-text">
+      <h2 id="contact-heading">Contact Us</h2>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="grid">
+      <div>
+        <form class="card" novalidate>
+          <h3 style="margin-top:0; color:#1f8f74; font-size: 20px;">Contact Form</h3>
+          <div class="row">
+            <div>
+              <label for="name">Full Name </label>
+              <input id="name" name="name" type="text" placeholder="Malak Shaher" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="malakshaher955@gmail.com" required>
+            </div>
+          </div>
+          <div style="margin-bottom:12px">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" >
+          </div>
+          <div>
+            <label for="message" >Message </label>
+            <textarea id="message" name="message" placeholder="Write your message here" required></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">Send Message</button>
+            
+            
+          </div>
+        </form>
+
+      </div>
+          <!-- info -->
+      <aside>
+        <div class="card contact-info">
+          <h4 style="margin:0 0 0; color:#1f8f74;">Contact Information</h4>
+
+          <div class="info-row">
+          
+            <div class="meta"><strong>Address</strong><span class="muted"> Cairo, Egypt</span></div>
+          </div>
+
+          <div class="info-row">
+            
+            <div class="meta"><strong>Email</strong><span class="muted">malakshaher955@gmail.com</span></div>
+          </div>
+
+          <div class="info-row">
+            
+            <div class="meta"><strong>Phone</strong><span class="muted">+20 100 000 0000</span></div>
+          </div>
+
+          <div class="info-row">
+           
+            <div class="meta"><strong>Working Hours</strong><span class="muted">Sat — Thu: 9am — 6pm</span></div>
+          </div>
+
+          <h4 style="margin:0 0 0; color:#1f8f74; font-size: 20px;">Follow Us:</h4>
+          <div style="display:flex; flex-direction:row; gap:16px;">
+          <a href="https://facebook.com" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30">
+      </a>
+      <a href="https://twitter.com" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" width="30" height="30">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Logo" width="30" height="30">
+      </a>
+</div>
+        </div>
+      </aside>
+    </section>
+
+    
+  </main>
+
+
+</body>
+</html>

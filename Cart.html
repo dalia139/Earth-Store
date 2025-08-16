@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — Earth Store</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #fff;
+        color: #000;
+    }
+   
+    .cart-container {
+        padding: 5%;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    table th, table td {
+        border-bottom: 1px solid #eee;
+        padding: 15px;
+        text-align: left;
+    }
+    table th {
+        background-color: #fafafa;
+    }
+    .product-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .product-info img {
+        width: 50px;
+        height: auto;
+    }
+    .btn {
+        padding: 10px 16px;
+        border: 1px solid #ccc;
+        background: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .btn-primary {
+        background-color: #1f8f74;
+        color: #fff;
+        border: none;
+        padding: 10px;
+    }
+    .cart-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .coupon {
+        padding: 20px;
+        height: 20px;
+        gap: 10px;
+    }
+    .coupon input {
+        height: 20px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .cart-total {
+        border: 1px solid #ccc;
+        padding: 20px;
+        border-radius: 4px;
+        width: 250px;
+    }
+    .cart-total p {
+        margin: 10px 0;
+    }
+</style>
+</head>
+<body>
+
+
+<div class="cart-container">
+    <p>Home / Shop / <strong>Cart</strong></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="product-info">
+                    <img src="hero.jpg" alt="LCD Monitor">
+                    Poster V1
+                </td>
+                <td>$23</td>
+                <td>
+                    <select>
+                        <option>01</option>
+                        <option>02</option>
+                        <option>03</option>
+                    </select>
+                </td>
+                <td>$23</td>
+            </tr>
+            <tr>
+                <td class="product-info">
+                    <img src="صورة1.jpg" alt="Gamepad">
+                    Poster V5
+                </td>
+                <td>$17</td>
+                <td>
+                    <select>
+                        <option>01</option>
+                        <option selected>02</option>
+                        <option>03</option>
+                    </select>
+                </td>
+                <td>$17</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <button class="btn">Return To Shop</button>
+        <button class="btn">Update Cart</button>
+    </div>
+
+    <div class="cart-bottom">
+        <div class="coupon">
+            <input type="text" placeholder="Coupon Code">
+            <button class="btn-primary">Apply Coupon</button>
+        </div>
+        <div class="cart-total">
+            <h3>Cart Total</h3>
+            <p>Subtotal: $40</p>
+            <p>Shipping: Free</p>
+            <p><strong>Total: $40</strong></p>
+            <button class="btn-primary" style="width:100%;">Proceed to Checkout</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
