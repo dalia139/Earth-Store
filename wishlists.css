@@ -104,7 +104,7 @@ color:rgb(44, 84, 29);}
         margin: 0;
         font-size: 20px;
         font-weight: 700;
-        color: var(--green);
+        color: rgb(44, 84, 29);
       }
       .cart__close {
         background: transparent;
