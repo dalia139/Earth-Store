@@ -1,0 +1,36 @@
+
+let form = document.getElementById('loginForm');
+let emailInput = document.getElementById('email');
+let passwordInput = document.getElementById('password');
+let roleInput = document.getElementById('role');
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  let email = emailInput.value.trim();
+  let password = passwordInput.value.trim();
+  let role = roleInput.value;
+
+  // localStorage هنجيب اليوزرمن
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  // البحث عن مستخدم مطابق
+  let matchedUser = users.find(
+    user => user.email === email && user.password === password && user.role === role
+  );
+
+  if (matchedUser) {
+    alert('Login successful!');
+    
+    
+    // تحويل حسب الدور
+    if (role === 'admin') {
+      window.location.href = 'admin-dashboard.html'; 
+    } else {
+      window.location.href = 'home.html';
+    }
+
+  } else {
+    alert('Invalid email, password, or role. Please try again.');
+  }
+});
