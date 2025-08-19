@@ -8,6 +8,14 @@
   </head>
 
   <body>
+    <div id="navbarEarth"></div>
+    <script>
+      fetch("navebar.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("navbarEarth").innerHTML = data;
+        });
+    </script>
     <div class="container">
       <h1 style="color: #6aa84f">Admin Dashboard</h1>
 

@@ -24,6 +24,7 @@ window.addEventListener('DOMContentLoaded', () => {
 function renderAll() {
   renderTableProducts(products);
   renderProducts(products);
+   renderHome(products)
 }
 
 // فنكشن عرض الجدول
@@ -66,6 +67,29 @@ function renderProducts(list) {
     `;
   });
 }
+function renderHome(list) {
+  const cardsContainer = document.getElementById("cards");
+  if (!cardsContainer) return console.error("Element #cards not found!");
+
+  cardsContainer.innerHTML = "";
+
+  // علشان اطبع تلت كروت بس
+  const limitedList = list.slice(0, 3);
+
+  limitedList.forEach(p => {
+    cardsContainer.innerHTML += `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}" />
+        <p class="category"> ID: ${p.id}</p>
+        <h3 class="name">${p.name}</h3>
+        <p class="price">$${p.price}</p>
+        <p class="desc">${p.description}</p>
+        <button class="addTocart-btn">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
 
 // إضافة أو تعديل منتج
 function addProduct() {

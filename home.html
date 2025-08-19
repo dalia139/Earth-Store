@@ -35,25 +35,10 @@
         <p style="color: rgb(44, 84, 29); font-size: 30px;" >MULTIPURPOSE</p>
        <button style="background-color: rgb(67, 124, 47);width: 60%;height: 30px;border-radius: 5px;"> <a href="shop.html" style=" color: rgb(240, 255, 245); width: 120px; height: 35px;  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-size: larger;text-decoration: none;" >SHOP NOW</a></button>
     </div>
-    <div class="products-container">
-      <div>
-        <img src="Poster4-1000x1000.jpg" alt="PRODUCT-V1">
-        <p >posters</p>
-        <p style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">POSTER V1</p>
-        <p style="color: gray; font-family: fantasy;">$23.99</p>
-      </div>
-      <div>
-        <img src="Poster5-1000x1000 (1).jpg" alt="PRODUCT-V2">
-        <p>posters</p>
-        <p style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">POSTER V2</p>
-        <p style="color: gray; font-family: fantasy;">$17.99</p>
-      </div>
-      <div>
-        <img src="Poster5-1000x1000.jpg" alt="PRODUCT-V3">
-        <p style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">posters</p>
-        <p style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">POSTER V3</p>
-        <p style="color: gray; font-family: fantasy;">$14.99</p>
-      </div>
+    <!-- كود عرض الكروت -->
+    <div id="cards" class="product-grid"> </div>
+    
+     
     </div>
     <div class="comments-container">
       <h2
@@ -108,5 +93,6 @@
           document.getElementById("footer").innerHTML = data;
         });
     </script>
+    <script src="ad-dashboard.js"></script>
 </body>
 </html> 
