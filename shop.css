@@ -8,6 +8,15 @@ body {
     padding: 0;
 }
 
+.addTocart-btn{  width: 100%;
+  padding: 10px;
+  background-color: #fb810f;
+  color: white;
+  border: none;
+  font-family:sans-serif ;
+  border-radius: 4px;
+  cursor: pointer;}
+
 .shop-section {
     display: flex;
     padding-top: 20px;

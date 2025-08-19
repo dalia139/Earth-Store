@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>admin Dashboard</title>
+    <link rel="stylesheet" href="ad-dashboard.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+
+      <!-- Search -->
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search product..."
+          oninput="searchProduct()"
+        />
+        <button class="search-btn">🔍</button>
+      </div>
+
+      <!-- Product Form -->
+      <div class="form">
+        <input type="text" id="productName" placeholder="Product Name" />
+        <input type="text" id="product_id" placeholder="Product ID (auto)" />
+        <input type="text" id="categorytName" placeholder="Category " />
+        <input type="number" id="productPrice" placeholder="Price" />
+        <input type="file" id="productImage" />
+        <textarea id="productDescription" placeholder="Description"></textarea>
+        <button onclick="addProduct()" class="add-btn">Add Product</button>
+      </div>
+
+      <h2>Product List</h2>
+      <!-- جدول الأدمن -->
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productList1"></tbody>
+      </table>
+    </div>
+    <script src="ad-dashboard.js"></script>
+  </body>
+</html>

@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ShopCard</title>
-    <link rel="stylesheet" href="shop.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="navebar.css">
-
+    <link rel="stylesheet" href="shop.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="navebar.css" />
 
     <link
       rel="stylesheet"
@@ -16,11 +18,9 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-</head>
-<body>
-
-
-<header>
+  </head>
+  <body>
+    <header>
       <div>
         <nav class="navbar">
           <a class="brand" href="#">Earth Store</a>
@@ -41,176 +41,50 @@
       </div>
     </header>
 
+    <section class="shop-section">
+      <div class="shop-layout">
+        <!-- Sidebar -->
+        <aside class="shop-sidebar">
+          <!-- Search -->
+          <form class="search-box">
+            <input type="text" placeholder="Search products..." />
+            <button type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
 
-    
-<section class="shop-section">
+          <!-- Price Filter -->
+          <div class="filter-box">
+            <h4>FILTER BY PRICE</h4>
+            <input type="range" min="0" max="1000" value="50" />
+            <div class="price-range"><span>$14</span> — <span>$24</span></div>
+          </div>
 
-  <div class="shop-layout">
+          <!-- Categories -->
+          <div class="catrgories">
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="#">Postcards (6)</a></li>
+              <li><a href="#">Posters (6)</a></li>
+            </ul>
+          </div>
+        </aside>
 
-    <!-- Sidebar -->
-    <aside class="shop-sidebar">
+        <div class="shop-products">
+          <div class="head">
+            <a href="#">Home</a> / <a href="#">Shop</a>
+            <h2>SHOP</h2>
+            <!-- <p>Showing all 3 results</p> -->
+          </div>
 
-      <!-- Search -->
-      <form class="search-box">
-        <input type="text" placeholder="Search products..." />
-        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-      </form>
+          <!-- products -->
 
-      <!-- Price Filter -->
-      <div class="filter-box">
-        <h4>FILTER BY PRICE</h4>
-        <input type="range" min="0" max="1000" value="50"/>
-        <div class="price-range">
-          <span>$14</span> — <span>$24</span>
+          <div id="productList2" class="product-grid">
+            <!-- Product 1 -->
+          </div>
         </div>
       </div>
-
-      <!-- Categories -->
-      <div class="catrgories">
-        <h4>Categories</h4>
-        <ul>
-          <li><a href="#">Postcards (6)</a></li>
-          <li><a href="#">Posters (6)</a></li>
-        </ul>
-      </div>
-
-    </aside>
-
- 
-
-
-    <div class="shop-products">
-        <div class="head">
-             <a href="#">Home</a> / <a href="#">Shop</a>
-      <h2>SHOP</h2>
-      <!-- <p>Showing all 3 results</p> -->
-      </div>
-
-
-                 <!-- products -->
-
-      <div class="product-grid">
-        <!-- Product 1 -->
-        <div class="product-card">
-          <img src="images/image2.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name">Name:POSTCARD V1</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$23.99</p>
-        </div>
-
-        <!-- Product 2 -->
-      
-        <div class="product-card">
-          <img src="images/image3.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:POSTCARD V2</h3>
-          <p class="desc">Description: Summer collection postcard set..</p>
-          <p class="price">$17.99</p>
-        </div>
-
-
-        <!-- Product 3 -->
-       <div class="product-card">
-          <img src="images/image4.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:POSTCARD V3</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$14.99</p>
-        </div>
-
-        <!-- product 4 -->
-
- <div class="product-card">
-          <img src="images/image5.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name">Name:POSTCARD V4</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$23.99</p>
-        </div>
-        <!-- product 5 -->
-         <div class="product-card">
-          <img src="images/image6.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:POSTCARD V5</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$17.99</p>
-        </div>
-
-          <!-- product 6-->
-         <div class="product-card">
-          <img src="images/image6.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name">Name:POSTCARD V6</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$14.99</p>
-        </div>
-         
-
-         <!-- product 7 -->
-         <div class="product-card">
-          <img src="images/image7.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:>POSTER V1</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$23.99</p>
-        </div>
-          <!-- product 8-->
-         <div class="product-card">
-          <img src="images/image8.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:POSTER V2</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$17.99</p>
-        </div>
-          <!-- product 9 -->
-         <div class="product-card">
-          <img src="images/image9.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:POSTER V3</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$14.99</p>
-        </div>
-         
-
- <!-- product 10-->
-         <div class="product-card">
-          <img src="images/image10.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:POSTER V4</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$23.99</p>
-        </div>
-
-
-
-         <!-- product 11-->
-         <div class="product-card">
-          <img src="images/image11.jpg" alt="Postcard V11" />
-          <p class="category">Postcards</p>
-          <h3 class="name">Name:POSTER V5</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$17.99</p>
-        </div>
-        
-
-         <!-- product 12-->
-         <div class="product-card">
-          <img src="images/image12.jpg" alt="Postcard V1" />
-          <p class="category">Postcards</p>
-          <h3 class="name"> Name:POSTER V6</h3>
-          <p class="desc">Description: A scenic mountain postcard.</p>
-          <p class="price">$14.99</p>
-        </div>
-
-
-      </div>
-
-    </div>
-
-  </div>
-    
-</section>
-
-</body>
+    </section>
+    <script src="ad-dashboard.js"></script>
+  </body>
 </html>
