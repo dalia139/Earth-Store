@@ -12,30 +12,19 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="about.css" />
+    <link rel="stylesheet" href="about us.css" />
   </head>
 
   <body>
     <header>
-      <div>
-        <nav class="navbar">
-          <a class="brand" href="#">Earth Store</a>
-
-          <ul class="nav-items">
-            <li><a id="font" href="home.html">Home</a></li>
-            <li><a href="About page.html">About </a></li>
-            <li><a href="#">Shop</a></li>
-            <li><a href="Contact-us.html">Contact</a></li>
-            <li><a href="#"></a></li>
-            <li>
-              <a href="Cart.html"><i class="fa-solid fa-bag-shopping"></i> </a>
-            </li>
-            <li>
-              <a href="#"><i class="fa-solid fa-user"></i> </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+      <div id="navbarEarth"></div>
+      <script>
+        fetch("navebar.html")
+          .then((res) => res.text())
+          .then((data) => {
+            document.getElementById("navbarEarth").innerHTML = data;
+          });
+      </script>
     </header>
     <div class="background">
       <p style="text-wrap: wrap" id="whoWE">WHO ARE WE?</p>
@@ -105,93 +94,20 @@
         <div class="purchase-btn">
           <a
             style="text-decoration: none; font-size: 25px; color: #ffffff"
-            href=""
+            href="shop.html"
             >PURCHASE A POSTCARD</a
           >
         </div>
       </div>
     </div>
 
-    <!-- <footer
-      style="
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px 50px;
-        border-top: 1px solid #ccc;
-      "
-    >
-      <div>
-        <a
-          href="#"
-          style="margin-right: 20px; text-decoration: none; color: black"
-          >Home</a
-        >
-        <a
-          href="#"
-          style="margin-right: 20px; text-decoration: none; color: black"
-          >About</a
-        >
-        <a
-          href="#"
-          style="margin-right: 20px; text-decoration: none; color: black"
-          >Shop</a
-        >
-        <a href="#" style="text-decoration: none; color: black">Contact</a>
-      </div>
-      <div
-        style="
-          font-weight: bold;
-          font-family: sans-serif;
-          font-weight: bold;
-          font-size: 25px;
-        "
-      ></div>
-      <div style="color: black; font-size: 20px">
-        Copyright © 2025 Planet Earth Store
-      </div>
-    </footer> -->
-      <div class="footer">
-      <footer
-    style="
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 50px;
-      border-top: 1px solid #ccc;
-    "
-  >
-    <div>
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >Home</a
-      >
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >About</a
-      >
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >Shop</a
-      >
-      <a href="#" style="text-decoration: none; color: black">Contact</a>
-    </div>
-    <div
-      style="
-        font-weight: bold;
-        font-family: sans-serif;
-        font-weight: bold;
-        font-size: 25px;
-      "
-    >
-      EARTH STORE
-    </div>
-    <div style="color: black; font-size: 20px">
-      Copyright © 2025 Planet Earth Store
-    </div>
-    </div>
+    <div id="footer"></div>
+    <script>
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+        });
+    </script>
   </body>
 </html>

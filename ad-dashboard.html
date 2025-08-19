@@ -9,7 +9,7 @@
 
   <body>
     <div class="container">
-      <h1>Admin Dashboard</h1>
+      <h1 style="color: #6aa84f">Admin Dashboard</h1>
 
       <!-- Search -->
       <div class="search-container">
@@ -21,7 +21,9 @@
         />
         <button class="search-btn">🔍</button>
       </div>
-
+      <div style="position: relative">
+        <button class="shop-btn"><a href="shop.html">Go To Shop</a></button>
+      </div>
       <!-- Product Form -->
       <div class="form">
         <input type="text" id="productName" placeholder="Product Name" />
@@ -49,6 +51,14 @@
         <tbody id="productList1"></tbody>
       </table>
     </div>
+    <div id="footer"></div>
+    <script>
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+        });
+    </script>
     <script src="ad-dashboard.js"></script>
   </body>
 </html>

@@ -1,260 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact Us — Earth Store</title>
-  <style>
-    :root{
-      --bg:#f6f7f9;
-      --card:#ffffff;
-      --accent:#1f8f74;
-      --muted:#6b7280;
-      --gap:24px;
-      --page-padding:88px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:#111827;
-      line-height:1.45;
-    }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Us — Earth Store</title>
+ 
 
-    .muted { color: var(--muted); }
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --accent: #1f8f74;
+        --muted: #6b7280;
+        --gap: 24px;
+        --page-padding: 88px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #111827;
+        line-height: 1.45;
+      }
 
-    .container{
-      width:100%;
-      margin:0 auto;
-      padding:0 var(--page-padding);
-    }
+      .muted {
+        color: var(--muted);
+      }
 
-    .brand{
-      display:flex;align-items:center;
-    }
-    .brand .logo{
-      width:56px;height:56px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(31,31,31,0.06);
-      font-weight:700;color:var(--accent);font-size:18px
-    }
-    .brand h1{font-size:18px;margin:0}
+      .container {
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 var(--page-padding);
+      }
 
-    .hero{
-      position:relative;
-      height:500px;
-      background-image:url('/herophoto.jpg');
-      background-size:cover;
-      background-position:center;
-      margin-bottom:var(--gap);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-    
-    .hero-text{
-      position:relative;
-      color:#1f8f74;
-      text-align:center;
-      max-width:500px;
-      padding:0 20px;
-    }
-    .hero-text h2{margin:0 0 10px;font-size:90px; font-weight: 500;}
+      .brand {
+        display: flex;
+        align-items: center;
+      }
+      .brand .logo {
+        width: 56px;
+        height: 56px;
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(31, 31, 31, 0.06);
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 18px;
+      }
+      .brand h1 {
+        font-size: 18px;
+        margin: 0;
+      }
 
-    .grid{
-      display:grid;
-      grid-template-columns: 1fr 380px;
-      gap:var(--gap);
-      align-items:start;
-    }
+      .hero {
+        position: relative;
+        height: 500px;
+        background-image: url("/herophoto.jpg");
+        background-size: cover;
+        background-position: center;
+        margin-bottom: var(--gap);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-    @media (max-width:1080px){
-      .grid{grid-template-columns:1fr}
-    }
+      .hero-text {
+        position: relative;
+        color: #1f8f74;
+        text-align: center;
+        max-width: 500px;
+        padding: 0 20px;
+      }
+      .hero-text h2 {
+        margin: 0 0 10px;
+        font-size: 90px;
+        font-weight: 500;
+      }
 
-    .card{
-      background:var(--card);
-      padding:20px;
-      box-shadow:0 8px 30px rgba(12,15,20,0.06);
-      border-radius:10px;
-    }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: var(--gap);
+        align-items: start;
+      }
 
-    form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-    @media (max-width:560px){form .row{grid-template-columns:1fr}}
+      @media (max-width: 1080px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
 
-    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
-    input[type=text], input[type=email], textarea{
-      width:100%;padding:12px 14px;border-radius:10px;border:1px solid #e6e9ee;background:#fff;font-size:14px;resize:vertical
-    }
-    textarea{min-height:120px}
+      .card {
+        background: var(--card);
+        padding: 20px;
+        box-shadow: 0 8px 30px rgba(12, 15, 20, 0.06);
+        border-radius: 10px;
+      }
 
-    .actions{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
-    button.primary{
-      background:var(--accent);color:white;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer
-    }
-    .contact-info{display:flex;flex-direction:column;gap:20px;font-size: 20px;}
-    .info-row{display:flex;gap:15px;align-items:flex-start;}
-    .info-row .meta{font-size:16px}
-    .meta strong{display:block}
+      form .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 560px) {
+        form .row {
+          grid-template-columns: 1fr;
+        }
+      }
 
-    .error {
-      color: red;
-      font-size: 12px;
-      margin-top: 4px;
-      display: block;
-    }
-  </style>
-</head>
-<body>
-  
-<!-- hero -->
-  <section class="hero" aria-labelledby="contact-heading">
-    <div class="hero-text">
-      <h2 id="contact-heading">Contact Us</h2>
-    </div>
-  </section>
+      label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
+        color: var(--muted);
+      }
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #e6e9ee;
+        background: #fff;
+        font-size: 14px;
+        resize: vertical;
+      }
+      textarea {
+        min-height: 120px;
+      }
 
-  <main class="container">
-    <section class="grid">
-      <div>
-        <form class="card" id="contactForm" novalidate>
-          <h3 style="margin-top:0; color:#1f8f74; font-size: 20px;">Contact Form</h3>
-          <div class="row">
-            <div>
-              <label for="name">Full Name </label>
-              <input id="name" name="name" type="text" placeholder="Malak Shaher" required>
-            </div>
-            <div>
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="malakshaher955@gmail.com" required>
-            </div>
-          </div>
-          <div style="margin-bottom:12px">
-            <label for="subject">Subject</label>
-            <input id="subject" name="subject" type="text" required>
-          </div>
-          <div>
-            <label for="message" >Message </label>
-            <textarea id="message" name="message" placeholder="Write your message here" required></textarea>
-          </div>
-          <div class="actions">
-            <button type="submit" class="primary">Send Message</button>
-          </div>
-        </form>
+      .actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      button.primary {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        font-size: 20px;
+      }
+      .info-row {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+      }
+      .info-row .meta {
+        font-size: 16px;
+      }
+      .meta strong {
+        display: block;
+      }
+
+      .error {
+        color: red;
+        font-size: 12px;
+        margin-top: 4px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- hero -->
+   <header>
+        <div id="navbarEarth"></div>
+      <script>
+        fetch("navebar.html")
+          .then((res) => res.text())
+          .then((data) => {
+            document.getElementById("navbarEarth").innerHTML = data;
+          });
+      </script>
+    <section class="hero" aria-labelledby="contact-heading">
+      <div class="hero-text">
+        <h2 id="contact-heading">Contact Us</h2>
       </div>
-
-      <!-- info -->
-      <aside>
-        <div class="card contact-info">
-          <h4 style="margin:0 0 0; color:#1f8f74;">Contact Information</h4>
-
-          <div class="info-row">
-            <div class="meta"><strong>Address</strong><span class="muted"> Cairo, Egypt</span></div>
-          </div>
-
-          <div class="info-row">
-            <div class="meta"><strong>Email</strong><span class="muted">malakshaher955@gmail.com</span></div>
-          </div>
-
-          <div class="info-row">
-            <div class="meta"><strong>Phone</strong><span class="muted">+20 100 000 0000</span></div>
-          </div>
-
-          <div class="info-row">
-            <div class="meta"><strong>Working Hours</strong><span class="muted">Sat — Thu: 9am — 6pm</span></div>
-          </div>
-
-          <h4 style="margin:0 0 0; color:#1f8f74; font-size: 20px;">Follow Us:</h4>
-          <div style="display:flex; flex-direction:row; gap:16px;">
-            <a href="https://facebook.com" target="_blank">
-              <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30">
-            </a>
-            <a href="https://twitter.com" target="_blank">
-              <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" width="30" height="30">
-            </a>
-            <a href="https://www.instagram.com/" target="_blank">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Logo" width="30" height="30">
-            </a>
-          </div>
-        </div>
-      </aside>
     </section>
-  </main>
 
-  <script>
-    const form = document.getElementById("contactForm");
+    <main class="container">
+      <section class="grid">
+        <div>
+          <form class="card" id="contactForm" novalidate>
+            <h3 style="margin-top: 0; color: #1f8f74; font-size: 20px">
+              Contact Form
+            </h3>
+            <div class="row">
+              <div>
+                <label for="name">Full Name </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Malak Shaher"
+                  required
+                />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="malakshaher955@gmail.com"
+                  required
+                />
+              </div>
+            </div>
+            <div style="margin-bottom: 12px">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" required />
+            </div>
+            <div>
+              <label for="message">Message </label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Write your message here"
+                required
+              ></textarea>
+            </div>
+            <div class="actions">
+              <button type="submit" class="primary">Send Message</button>
+            </div>
+          </form>
+        </div>
 
-    form.addEventListener("submit", function(e) {
-      e.preventDefault();
-      clearErrors();
+        <!-- info -->
+        <aside>
+          <div class="card contact-info">
+            <h4 style="margin: 0 0 0; color: #1f8f74">Contact Information</h4>
 
-      const name = document.getElementById("name");
-      const email = document.getElementById("email");
-      const subject = document.getElementById("subject");
-      const message = document.getElementById("message");
+            <div class="info-row">
+              <div class="meta">
+                <strong>Address</strong><span class="muted"> Cairo, Egypt</span>
+              </div>
+            </div>
 
-      let valid = true;
+            <div class="info-row">
+              <div class="meta">
+                <strong>Email</strong
+                ><span class="muted">malakshaher955@gmail.com</span>
+              </div>
+            </div>
 
-      //
-      if (name.value.trim() === "") {
-        showError(name, "Name is required");
-        valid = false;
-      } else if (!/^[A-Za-z\s]+$/.test(name.value.trim())) {
-        showError(name, "Name must contain letters only");
-        valid = false;
-      } else if (name.value.trim().length < 5) {
-        showError(name, "Name must be at least 5 characters long");
-        valid = false;
+            <div class="info-row">
+              <div class="meta">
+                <strong>Phone</strong
+                ><span class="muted">+20 100 000 0000</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="meta">
+                <strong>Working Hours</strong
+                ><span class="muted">Sat — Thu: 9am — 6pm</span>
+              </div>
+            </div>
+
+            <h4 style="margin: 0 0 0; color: #1f8f74; font-size: 20px">
+              Follow Us:
+            </h4>
+            <div style="display: flex; flex-direction: row; gap: 16px">
+              <a href="https://facebook.com" target="_blank">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                  alt="Facebook"
+                  width="30"
+                  height="30"
+                />
+              </a>
+              <a href="https://twitter.com" target="_blank">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                  alt="Twitter"
+                  width="30"
+                  height="30"
+                />
+              </a>
+              <a href="https://www.instagram.com/" target="_blank">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+                  alt="Logo"
+                  width="30"
+                  height="30"
+                />
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <div id="footer"></div>
+    <script>
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+        });
+    </script>
+    <script>
+      const form = document.getElementById("contactForm");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearErrors();
+
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const subject = document.getElementById("subject");
+        const message = document.getElementById("message");
+
+        let valid = true;
+
+        //
+        if (name.value.trim() === "") {
+          showError(name, "Name is required");
+          valid = false;
+        } else if (!/^[A-Za-z\s]+$/.test(name.value.trim())) {
+          showError(name, "Name must contain letters only");
+          valid = false;
+        } else if (name.value.trim().length < 5) {
+          showError(name, "Name must be at least 5 characters long");
+          valid = false;
+        }
+
+        //
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value.trim())) {
+          showError(email, "Please enter a valid email");
+          valid = false;
+        }
+
+        //
+        if (subject.value.trim() === "") {
+          showError(subject, "Subject is required");
+          valid = false;
+        }
+
+        //
+        if (message.value.trim().length < 10) {
+          showError(message, "Message should be at least 10 characters");
+          valid = false;
+        }
+
+        //
+        if (valid) {
+          const contactData = {
+            name: name.value,
+            email: email.value,
+            subject: subject.value,
+            message: message.value,
+          };
+
+          let stored = JSON.parse(localStorage.getItem("contacts")) || [];
+          stored.push(contactData);
+          localStorage.setItem("contacts", JSON.stringify(stored));
+
+          alert("Message sent successfully");
+          form.reset();
+        }
+      });
+
+      function showError(input, message) {
+        const error = document.createElement("span");
+        error.className = "error";
+        error.innerText = message;
+        input.insertAdjacentElement("afterend", error);
       }
 
-      //
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email.value.trim())) {
-        showError(email, "Please enter a valid email");
-        valid = false;
+      function clearErrors() {
+        document.querySelectorAll(".error").forEach((el) => el.remove());
       }
-
-      //
-      if (subject.value.trim() === "") {
-        showError(subject, "Subject is required");
-        valid = false;
-      }
-
-      //
-      if (message.value.trim().length < 10) {
-        showError(message, "Message should be at least 10 characters");
-        valid = false;
-      }
-
-      //
-      if (valid) {
-        const contactData = {
-          name: name.value,
-          email: email.value,
-          subject: subject.value,
-          message: message.value
-        };
-
-        let stored = JSON.parse(localStorage.getItem("contacts")) || [];
-        stored.push(contactData);
-        localStorage.setItem("contacts", JSON.stringify(stored));
-
-        alert("Message sent successfully");
-        form.reset();
-      }
-    });
-
-    function showError(input, message) {
-      const error = document.createElement("span");
-      error.className = "error";
-      error.innerText = message;
-      input.insertAdjacentElement("afterend", error);
-    }
-
-    function clearErrors() {
-      document.querySelectorAll(".error").forEach(el => el.remove());
-    }
-</script>
-
-</body>
+    </script>
+  </body>
 </html>

@@ -29,11 +29,29 @@ input, textarea {
 .add-btn {
   width: 100%;
   padding: 10px;
-  background-color: #8dc63f;
+  background-color: #6AA84F;
   color: white;
+   font-size: 25px;
+  font-weight:200;
   border: none;
   border-radius: 4px;
   cursor: pointer;
+}
+.shop-btn {
+  width: 15%;
+  padding: 10px;
+  background-color: #6AA84F;
+  color: white;
+  font-size: 15px;
+font-weight: 100;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+position: absolute;bottom:27px;
+}
+a{
+  text-decoration: none;
+  color: #f6f6f6;
 }
 
 table {
@@ -61,7 +79,7 @@ img {
 }
 
 .edit-btn {
-  background-color: rgb(11, 213, 112);
+  background-color:#6AA84F;
   color: rgb(242, 242, 242);
     border: none;
     width: 40px;
@@ -93,10 +111,87 @@ img {
 }
 
 .search-btn {
-  background: #44c63d;
+  background:#6AA84F;
   border: none;
   color: white;
   height: 31px;
   cursor: pointer;
   border-radius: 4px;
+}
+
+/* موبايلات و شاشات صغيرة (أقل من 768px) */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  h1, h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  input, textarea {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .add-btn,
+  .shop-btn,
+  .search-btn {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #searchInput {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .edit-btn, .delete-btn {
+    width: auto;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .shop-btn {
+    position: static;
+    margin-top: 15px;
+  }
+
+  img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* شاشات صغيرة جدًا (أقل من 480px) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 18px;
+  }
+
+  input, textarea {
+    font-size: 13px;
+  }
+
+  .add-btn,
+  .search-btn {
+    font-size: 14px;
+  }
+
+  .form input[type="file"] {
+    font-size: 12px;
+  }
 }

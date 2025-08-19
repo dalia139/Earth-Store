@@ -19,31 +19,21 @@
   <div class="cover-img" ><img src="WhatsApp Image 2025-08-13 at 19.28.15_df481f49.jpg" alt="cover image" class="bg-img"></div>
     <div class="navbar"> 
           <header>
-      <div>
-        <nav class="navbar">
-          <a class="brand" href="#">EARTH STORE</a>
-
-          <ul class="nav-items">
-            <li><a id="font" href="home.html">Home</a></li>
-            <li><a href="About%20page.html">About </a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="Contact-us.html">Contact</a></li>
-            <li>
-              <a href="HTML5.html"><i class="fa-solid fa-bag-shopping"></i> </a>
-            </li>
-            <li>
-              <a href="#"><i class="fa-solid fa-user"></i> </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+       <div id="navbarEarth"></div>
+      <script>
+        fetch("navebar.html")
+          .then((res) => res.text())
+          .then((data) => {
+            document.getElementById("navbarEarth").innerHTML = data;
+          });
+      </script>
     </header>
 
     </div>
     <div class="hero-section" style="text-align: center;">
         <h1 style="color: rgb(44, 84, 29);">EARTH</h1>
         <p style="color: rgb(44, 84, 29); font-size: 30px;" >MULTIPURPOSE</p>
-       <button style="background-color: rgb(67, 124, 47);"> <a href="#" style="background-color: rgb(67, 124, 47); color: rgb(240, 255, 245); width: 120px; height: 35px;  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-size: larger;" >SHOP NOW</a></button>
+       <button style="background-color: rgb(67, 124, 47);width: 60%;height: 30px;border-radius: 5px;"> <a href="shop.html" style=" color: rgb(240, 255, 245); width: 120px; height: 35px;  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-size: larger;text-decoration: none;" >SHOP NOW</a></button>
     </div>
     <div class="products-container">
       <div>
@@ -110,47 +100,13 @@
       </div>
     </footer>
   </div> 
-  <div class="footer">
-      <footer
-    style="
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 50px;
-      border-top: 1px solid #ccc;
-    "
-  >
-    <div>
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >Home</a
-      >
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >About</a
-      >
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >Shop</a
-      >
-      <a href="#" style="text-decoration: none; color: black">Contact</a>
-    </div>
-    <div
-      style="
-        font-weight: bold;
-        font-family: sans-serif;
-        font-weight: bold;
-        font-size: 25px;
-      "
-    >
-      EARTH STORE
-    </div>
-    <div style="color: black; font-size: 20px">
-      Copyright © 2025 Planet Earth Store
-    </div>
-    </div>
+     <div id="footer"></div>
+    <script>
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+        });
+    </script>
 </body>
 </html> 
