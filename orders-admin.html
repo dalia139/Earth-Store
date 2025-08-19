@@ -6,108 +6,27 @@
   <title>Admin Dashboard</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --sidebar-bg: #fdfdfd; 
-      --sidebar-hover: #1f8f74; 
-      --card: #ffffff;
-      --muted: #6b7280;
-      --logo:#151212;     
-      --text-green:#1f8f74; 
+      --bg:#f6f7f9; --sidebar-bg:#fdfdfd; --sidebar-hover:#1f8f74; --card:#fff; --text-green:#1f8f74;
     }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      display: flex;
-      height: 100vh;
-      background: var(--bg);
-    }
-    /* Sidebar */
-    .sidebar {
-      width: 220px;
-      background: var(--sidebar-bg);
-      color: var(--text-green);
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      border-right: 1px solid #ddd;
-    }
-    .logo {
-      /* text-align: center; */
-      margin-bottom: 30px;
-      font-size: 24px;
-      font-weight: bold;
-      color: var(--logo);    }
-    .menu {
-      flex-grow: 1;
-    }
-    .menu a {
-      display: block;
-      padding: 12px;
-      color: var(--text-green);
-      text-decoration: none;
-      border-radius: var(--radius);
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-    .menu a:hover {
-      background: var(--sidebar-hover);
-      color: #fff;
-    }
-    .logout {
-      margin-top: auto;
-      background: #e74c3c;
-      color: white;
-      border: none;
-      padding: 12px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .logout:hover {
-      background: #c0392b;
-    }
-
-    /* Main */
-    .main {
-      flex-grow: 1;
-      padding: 20px;
-      overflow-y: auto;
-    }
-    h2 { margin-top: 0; }
-    .category { margin-bottom: 30px; }
-    .orders {
-      background: var(--card);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      padding: 15px;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 700px;
-    }
-    th, td {
-      padding: 10px;
-      border-bottom: 1px solid #ddd;
-      text-align: left;
-    }
-    th { background: #f1f1f1; }
-
-    .btn {
-      padding: 6px 12px;
-      border: none;
-      cursor: pointer;
-      color: white;
-    }
-    .btn-accept { background: #1f8f74; }
-    .btn-accept:hover { background: #166653; }
-    .btn-reject { background: #e74c3c; }
-    .btn-reject:hover { background: #c0392b; }
- 
+    body { margin:0; font-family:Arial,sans-serif; display:flex; height:100vh; background:var(--bg); }
+    .sidebar { width:220px; background:var(--sidebar-bg); color:var(--text-green); display:flex; flex-direction:column; padding:20px; border-right:1px solid #ddd; }
+    .logo { margin-bottom:30px; font-size:24px; font-weight:bold; color:#151212; }
+    .menu { flex-grow:1; }
+    .menu a { display:block; padding:12px; color:var(--text-green); text-decoration:none; margin-bottom:10px; border-radius:8px; font-weight:500; }
+    .menu a:hover { background:var(--sidebar-hover); color:#fff; }
+    .logout { margin-top:auto; background:#e74c3c; color:#fff; border:none; padding:12px; border-radius:8px; cursor:pointer; font-weight:700; }
+    .logout:hover { background:#c0392b; }
+    .main { flex-grow:1; padding:20px; overflow-y:auto; }
+    .orders { background:var(--card); box-shadow:0 2px 5px rgba(0,0,0,.1); padding:15px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:700px; }
+    th, td { padding:10px; border-bottom:1px solid #ddd; text-align:left; }
+    th { background:#f1f1f1; }
+    .btn { padding:6px 12px; border:none; cursor:pointer; color:#fff; }
+    .btn-accept { background:#1f8f74; } .btn-accept:hover{ background:#166653; }
+    .btn-reject { background:#e74c3c; } .btn-reject:hover{ background:#c0392b; }
   </style>
 </head>
 <body>
-  <!-- Sidebar -->
   <div class="sidebar">
     <div class="logo">EARTH STORE</div>
     <div class="menu" style="font-size: 20px;">
@@ -117,117 +36,106 @@
     <button class="logout">Logout</button>
   </div>
 
-  <!-- Main Content -->
   <div class="main">
     <h2>Orders Management</h2>
-
-    <!-- Category 1 -->
-    <div class="category">
-      <h3>Posters <span style="color:gray; font-size:14px;">(2 Orders)</span></h3>
-      <div class="orders">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Customer</th>
-              <th>Order</th>
-              <th>Price</th>
-              <th>Delivery Address</th>
-              <th>Delivery Time</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>#101</td>
-              <td>Malak Shaher</td>
-              <td>Poster V1</td>
-              <td>$23</td>
-              <td>Cairo, Nasr City</td>
-              <td>2025-08-20 14:00</td>
-              <td>
-                <button class="btn btn-accept">Accept</button>
-                <button class="btn btn-reject">Reject</button>
-              </td>
-            </tr>
-            <tr>
-              <td>#102</td>
-              <td>Moaz Fawzy</td>
-              <td>Poster V4</td>
-              <td>$23</td>
-              <td>Alexandria</td>
-              <td>2025-08-21 10:30</td>
-              <td>
-                <button class="btn btn-accept">Accept</button>
-                <button class="btn btn-reject">Reject</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="orders">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Order</th>
+            <th>Price</th>
+            <th>Address</th>
+            <th>Phone-N</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody"></tbody>
+      </table>
     </div>
-
-    <!-- Category 2 -->
-    <div class="category">
-      <h3>Postcards <span style="color:gray; font-size:14px;">(2 Orders)</span></h3>
-      <div class="orders">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Customer</th>
-              <th>Order</th>
-              <th>Price</th>
-              <th>Delivery Address</th>
-              <th>Delivery Time</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>#201</td>
-              <td>Ali Hassan</td>
-              <td>Postcard V1</td>
-              <td>$23</td>
-              <td>Heliopolis, Cairo</td>
-              <td>2025-08-22 18:00</td>
-              <td>
-                <button class="btn btn-accept">Accept</button>
-                <button class="btn btn-reject">Reject</button>
-              </td>
-            </tr>
-            <tr>
-              <td>#202</td>
-              <td>Sara Ali</td>
-              <td>Postcard V6</td>
-              <td>$14</td>
-              <td>Giza</td>
-              <td>2025-08-23 16:15</td>
-              <td>
-                <button class="btn btn-accept">Accept</button>
-                <button class="btn btn-reject">Reject</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
   </div>
 
-  <script>
-    document.addEventListener('click', function(e) {
-      if (e.target.classList.contains('btn-accept')) {
-        const row = e.target.closest('tr');
-        row.querySelectorAll('.btn-accept, .btn-reject').forEach(b => b.disabled = true);
-        alert("Order " + row.cells[0].textContent + " Accepted ");
+<script>
+  document.addEventListener('click', function(e) {
+    const row = e.target.closest('tr');
+    if (!row) return;
+
+    const orderId = row.cells[0].textContent.replace("#", "");
+
+    if (e.target.classList.contains('btn-accept')) {
+   
+      let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      let previousOrders = JSON.parse(localStorage.getItem('previousOrders') || '[]');
+
+      const acceptedOrder = orders.find(o => o.id == orderId);
+
+      if (acceptedOrder) {
+      
+        previousOrders.push(acceptedOrder);
+        localStorage.setItem('previousOrders', JSON.stringify(previousOrders));
+
+        orders = orders.filter(o => o.id != orderId);
+        localStorage.setItem('orders', JSON.stringify(orders));
       }
-      if (e.target.classList.contains('btn-reject')) {
-        const row = e.target.closest('tr');
-        row.querySelectorAll('.btn-accept, .btn-reject').forEach(b => b.disabled = true);
-        alert("Order " + row.cells[0].textContent + " Rejected ");
+
+      row.remove();
+
+      alert("Order #" + orderId + " Accepted and moved to Previous Orders");
+    }
+
+    if (e.target.classList.contains('btn-reject')) {
+    
+      let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      orders = orders.filter(o => o.id != orderId);
+      localStorage.setItem('orders', JSON.stringify(orders));
+
+     
+      row.remove();
+
+      alert("Order #" + orderId + " Rejected and removed");
+    }
+  });
+
+  function loadOrders() {
+    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    const tbody = document.getElementById('ordersTableBody');
+
+    orders.forEach(order => {
+      const tr = document.createElement('tr');
+
+   
+      let dateOnly = order.deliveryTime;
+      if (dateOnly) {
+        if (dateOnly.includes("T")) {
+          dateOnly = dateOnly.split("T")[0];
+        } else if (dateOnly.includes(" ")) {
+          dateOnly = dateOnly.split(" ")[0];
+        }
+      } else {
+        dateOnly = "N/A";
       }
+
+      tr.innerHTML = `
+        <td>#${order.id}</td>
+        <td>${order.customer}</td>
+        <td>${order.items || order.order || ''}</td>
+        <td>${order.price}</td>
+        <td>${order.address}</td>
+        <td>${order.phone}</td>
+        <td>${dateOnly}</td>
+        <td>
+          <button class="btn btn-accept">Accept</button>
+          <button class="btn btn-reject">Reject</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
     });
-  </script>
+  }
+
+  document.addEventListener('DOMContentLoaded', loadOrders);
+</script>
+
 </body>
 </html>
