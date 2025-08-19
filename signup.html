@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css">
+    <title>Signup</title>
+</head>
+<body>
+    <section id="content">
+
+      <div class="head">
+          <h3>Welcome to Planet Earth Store</h3>
+
+      </div>
+
+
+     <div >
+
+      <img src="images/image.jpg"  id="imgRegister" alt="image">
+     </div>
+
+
+
+     <form id="registerForm">
+
+
+      <h2>Create your acount</h2>
+      <p>Enter your details below</p>
+
+    <input type="text" placeholder="ُEnter Your Name" class="name" id="name" >
+    <div class="error" id="errorname">Name is required</div>
+    <input type="email" id="email"  placeholder="Enter your Email">
+     <div class="error" id="erroremail">Please enter a valid email</div>
+   
+    <input type="password" id="password"  placeholder="Password must be at least 6 characters ">
+       <div class="error" id="errorpassword">Password must be at least 6 characters.</div>
+    
+    <input type="password" id="confirmpassword"  placeholder="Confirm Password">
+     <div class="error" id="errorconfirmpass">Password don't match</div>
+
+
+     <select class="form-select" name="" id="role">
+       <option value=""   selected disabled >Select Role</option>
+       <option value="admin">Admin</option>
+       <option value="customer">Customer</option>
+     </select>
+     <div class="error" id="errorRole">Please select a role.</div>
+    
+     <!-- submit button -->
+     <div>
+     <button type="submit">Sign UP</button>
+ 
+     </div>
+
+     <!-- register Link -->
+
+     <div class="login-link">
+      <span>
+        Already have an account?
+        <a href="login.html">Login</a>
+      </span>
+
+     </div>
+
+     <div id="successMsg" style="color: red; display: none; text-align: center;">Registration successful!</div>
+
+     </form>
+
+</section>
+
+
+  <script src="signup.js"></script>  
+
+</body>
+</html>

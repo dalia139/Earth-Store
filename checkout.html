@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Exclusive</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background:#fff; color:#000; }
+    .checkout-container { display:flex; justify-content:space-between; padding:5%; gap:50px; flex-wrap:wrap; }
+    .billing-details { flex:2; min-width:280px; }
+    .billing-details h2 { margin-bottom:20px; }
+    .billing-details form input { width:100%; padding:10px; margin:10px 0; border:1px solid #ccc; border-radius:5px; }
+    .order-summary { flex:1; min-width:280px; border:1px solid #ccc; padding:20px; border-radius:10px; background:#f9f9f9; }
+    .order-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; }
+    .order-summary img { width:50px; margin-right:10px; }
+    .order-summary hr { margin:15px 0; }
+    .order-summary .total { font-weight:bold; font-size:18px; }
+    .payment-methods label { display:block; margin:10px 0; }
+    .place-order { display:block; width:100%; padding:15px; background:#1f8f74; border:none; border-radius:5px; color:#fff; font-size:16px; cursor:pointer; margin-top:15px; }
+    .order-summary { margin-top:70px; margin-bottom:0; padding:20px; height:auto; }
+    @media (max-width:576px){
+      .billing-details form input, .place-order { font-size:14px; padding:10px; }
+      .order-summary img { width:40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-container">
+    <div class="billing-details">
+      <h2>Checkout Details</h2>
+      <form id="checkoutForm">
+        <input id="firstName" type="text" placeholder="First Name*" required>
+        <input id="address"   type="text" placeholder="Street Address*" required>
+        <input id="apartment" type="text" placeholder="Apartment, floor, etc. (optional)">
+        <input id="city"      type="text" placeholder="Town/City*" required>
+        <input id="phone"     type="text" placeholder="Phone Number*" required>
+        <input id="email"     type="email" placeholder="Email Address*" required>
+      </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <hr>
+      <div class="order-item"><span>Subtotal:</span><span id="subtotal">$0</span></div>
+      <div class="order-item"><span>Shipping:</span><span>Free</span></div>
+      <hr>
+      <div class="order-item total"><span>Total:</span><span id="total">$0</span></div>
+
+      <div class="payment-methods">
+        <label><input type="radio" name="payment" value="Bank"> Bank</label>
+        <label><input type="radio" name="payment" value="Cash on delivery" checked> Cash on delivery</label>
+      </div>
+
+      <button class="place-order" id="placeOrderBtn">Place Order</button>
+    </div>
+  </div>
+
+<script>
+document.getElementById('placeOrderBtn').addEventListener('click', function() {
+  const firstName = document.getElementById('firstName');
+  const address   = document.getElementById('address');
+  const city      = document.getElementById('city');
+  const phone     = document.getElementById('phone');
+  const email     = document.getElementById('email');
+
+  if(!firstName.value.trim() || !address.value.trim() || !city.value.trim() || !phone.value.trim() || !email.value.trim()){
+    alert('Please fill all required fields.');
+    return;
+  }
+
+  const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+  const items = cartItems.map(item => ({
+    name: item.product,
+    qty: item.quantity,
+    price: parseFloat(item.price.replace("$",""))
+  }));
+
+  const total = items.reduce((s,i)=> s + i.price * i.qty, 0);
+  const selectedPayment = (document.querySelector('input[name="payment"]:checked') || {}).value || 'Cash on delivery';
+
+  const order = {
+    id: 'ORD-' + Date.now(),
+    customer: firstName.value.trim(),
+    items: items.map(i => `${i.name} x${i.qty}`).join(', '),
+    price: '$' + total,
+    address: `${address.value.trim()}, ${city.value.trim()}`,
+    phone: phone.value.trim(),
+    email: email.value.trim(),
+    payment: selectedPayment,
+    deliveryTime: new Date().toLocaleString()
+  };
+
+  const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  orders.push(order);
+  localStorage.setItem('orders', JSON.stringify(orders));
+
+  alert('Order Placed Successfully!');
+  window.location.href = 'home.html';
+});
+
+window.addEventListener("load", function() {
+  let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+  let orderSummary = document.querySelector(".order-summary");
+  let subtotal = 0;
+
+  cartItems.forEach(item => {
+    subtotal += parseFloat(item.subtotal.replace("$",""));
+    
+    let div = document.createElement("div");
+    div.classList.add("order-item");
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.product}">
+      <span>${item.product}</span>
+      <span>${item.subtotal}</span>
+    `;
+    orderSummary.insertBefore(div, orderSummary.querySelector("hr"));
+  });
+
+  document.getElementById("subtotal").innerText = "$" + subtotal;
+  document.getElementById("total").innerText = "$" + subtotal;
+});
+</script>
+</body>
+</html>

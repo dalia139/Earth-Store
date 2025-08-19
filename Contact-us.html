@@ -1,26 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Contact Us — Earth Store</title>
-    <link rel="stylesheet" href="navebar.css" /> 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      integrity="sha512-..."
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
   <style>
     :root{
       --bg:#f6f7f9;
       --card:#ffffff;
       --accent:#1f8f74;
       --muted:#6b7280;
-      --radius:12px;
-      --maxw:auto;
       --gap:24px;
       --page-padding:88px;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -34,24 +23,19 @@
       line-height:1.45;
     }
 
+    .muted { color: var(--muted); }
+
     .container{
       width:100%;
-      max-width:var(--maxw);
       margin:0 auto;
       padding:0 var(--page-padding);
     }
 
-    header.site-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:20px 0;
-    }
     .brand{
-      display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+      display:flex;align-items:center;
     }
     .brand .logo{
-      width:56px;height:56px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(31,31,31,0.06);
+      width:56px;height:56px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(31,31,31,0.06);
       font-weight:700;color:var(--accent);font-size:18px
     }
     .brand h1{font-size:18px;margin:0}
@@ -59,25 +43,18 @@
     .hero{
       position:relative;
       height:500px;
-      background-image:url('/hero2.jpg');
+      background-image:url('/herophoto.jpg');
       background-size:cover;
       background-position:center;
-      border-radius:var(--radius);
       margin-bottom:var(--gap);
       display:flex;
       align-items:center;
       justify-content:center;
     }
-    .hero::after{
-      content:"";
-      position:absolute;
-      top:0;left:0;right:0;bottom:0;
-      background:rgba(0,0,0,0.4);
-      border-radius:var(--radius);
-    }
+    
     .hero-text{
       position:relative;
-      color:#34e3a3;
+      color:#1f8f74;
       text-align:center;
       max-width:500px;
       padding:0 20px;
@@ -97,9 +74,9 @@
 
     .card{
       background:var(--card);
-      border-radius:var(--radius);
       padding:20px;
       box-shadow:0 8px 30px rgba(12,15,20,0.06);
+      border-radius:10px;
     }
 
     form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
@@ -120,33 +97,16 @@
     .info-row .meta{font-size:16px}
     .meta strong{display:block}
 
-
-
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      display: block;
+    }
   </style>
 </head>
 <body>
-   <header>
-      <div>
-        <nav class="navbar">
-          <!-- git init git add . -->
-          <a class="brand" href="#">Earth Store</a>
-
-          <ul class="nav-items">
-            <!-- git commit -m "First upload" -->
-            <li><a id="font" href="home.html">Home</a></li>
-            <li><a href="About page.html">About </a></li>
-            <li><a href="#">Shop</a></li>
-            <li><a href="Contact-us.html">Contact</a></li>
-            <li>
-              <a href="HTML5.html"><i class="fa-solid fa-bag-shopping"></i> </a>
-            </li>
-            <li>
-              <a href="#"><i class="fa-solid fa-user"></i> </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  
 <!-- hero -->
   <section class="hero" aria-labelledby="contact-heading">
     <div class="hero-text">
@@ -157,7 +117,7 @@
   <main class="container">
     <section class="grid">
       <div>
-        <form class="card" novalidate>
+        <form class="card" id="contactForm" novalidate>
           <h3 style="margin-top:0; color:#1f8f74; font-size: 20px;">Contact Form</h3>
           <div class="row">
             <div>
@@ -171,7 +131,7 @@
           </div>
           <div style="margin-bottom:12px">
             <label for="subject">Subject</label>
-            <input id="subject" name="subject" type="text" >
+            <input id="subject" name="subject" type="text" required>
           </div>
           <div>
             <label for="message" >Message </label>
@@ -179,93 +139,122 @@
           </div>
           <div class="actions">
             <button type="submit" class="primary">Send Message</button>
-            
-            
           </div>
         </form>
-
       </div>
-          <!-- info -->
+
+      <!-- info -->
       <aside>
         <div class="card contact-info">
           <h4 style="margin:0 0 0; color:#1f8f74;">Contact Information</h4>
 
           <div class="info-row">
-          
             <div class="meta"><strong>Address</strong><span class="muted"> Cairo, Egypt</span></div>
           </div>
 
           <div class="info-row">
-            
             <div class="meta"><strong>Email</strong><span class="muted">malakshaher955@gmail.com</span></div>
           </div>
 
           <div class="info-row">
-            
             <div class="meta"><strong>Phone</strong><span class="muted">+20 100 000 0000</span></div>
           </div>
 
           <div class="info-row">
-           
             <div class="meta"><strong>Working Hours</strong><span class="muted">Sat — Thu: 9am — 6pm</span></div>
           </div>
 
           <h4 style="margin:0 0 0; color:#1f8f74; font-size: 20px;">Follow Us:</h4>
           <div style="display:flex; flex-direction:row; gap:16px;">
-          <a href="https://facebook.com" target="_blank">
-        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30">
-      </a>
-      <a href="https://twitter.com" target="_blank">
-        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" width="30" height="30">
-      </a>
-      <a href="https://www.instagram.com/" target="_blank">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Logo" width="30" height="30">
-      </a>
-</div>
+            <a href="https://facebook.com" target="_blank">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="30" height="30">
+            </a>
+            <a href="https://twitter.com" target="_blank">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" width="30" height="30">
+            </a>
+            <a href="https://www.instagram.com/" target="_blank">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Logo" width="30" height="30">
+            </a>
+          </div>
         </div>
+      </aside>
+    </section>
+  </main>
 
-          <div class="footer">
-      <footer
-    style="
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 50px;
-      border-top: 1px solid #ccc;
-    "
-  >
-    <div>
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >Home</a
-      >
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >About</a
-      >
-      <a
-        href="#"
-        style="margin-right: 20px; text-decoration: none; color: black"
-        >Shop</a
-      >
-      <a href="#" style="text-decoration: none; color: black">Contact</a>
-    </div>
-    <div
-      style="
-        font-weight: bold;
-        font-family: sans-serif;
-        font-weight: bold;
-        font-size: 25px;
-      "
-    >
-      EARTH STORE
-    </div>
-    <div style="color: black; font-size: 20px">
-      Copyright © 2025 Planet Earth Store
-    </div>
-    </div>
+  <script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      clearErrors();
+
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const subject = document.getElementById("subject");
+      const message = document.getElementById("message");
+
+      let valid = true;
+
+      //
+      if (name.value.trim() === "") {
+        showError(name, "Name is required");
+        valid = false;
+      } else if (!/^[A-Za-z\s]+$/.test(name.value.trim())) {
+        showError(name, "Name must contain letters only");
+        valid = false;
+      } else if (name.value.trim().length < 5) {
+        showError(name, "Name must be at least 5 characters long");
+        valid = false;
+      }
+
+      //
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        showError(email, "Please enter a valid email");
+        valid = false;
+      }
+
+      //
+      if (subject.value.trim() === "") {
+        showError(subject, "Subject is required");
+        valid = false;
+      }
+
+      //
+      if (message.value.trim().length < 10) {
+        showError(message, "Message should be at least 10 characters");
+        valid = false;
+      }
+
+      //
+      if (valid) {
+        const contactData = {
+          name: name.value,
+          email: email.value,
+          subject: subject.value,
+          message: message.value
+        };
+
+        let stored = JSON.parse(localStorage.getItem("contacts")) || [];
+        stored.push(contactData);
+        localStorage.setItem("contacts", JSON.stringify(stored));
+
+        alert("Message sent successfully");
+        form.reset();
+      }
+    });
+
+    function showError(input, message) {
+      const error = document.createElement("span");
+      error.className = "error";
+      error.innerText = message;
+      input.insertAdjacentElement("afterend", error);
+    }
+
+    function clearErrors() {
+      document.querySelectorAll(".error").forEach(el => el.remove());
+    }
+</script>
 
 </body>
 </html>
