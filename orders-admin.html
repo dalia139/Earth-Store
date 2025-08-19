@@ -58,45 +58,45 @@
   </div>
 
 <script>
-  document.addEventListener('click', function(e) {
-    const row = e.target.closest('tr');
-    if (!row) return;
+  // document.addEventListener('click', function(e) {
+  //   const row = e.target.closest('tr');
+  //   if (!row) return;
 
-    const orderId = row.cells[0].textContent.replace("#", "");
+  //   const orderId = row.cells[0].textContent.replace("#", "");
 
-    if (e.target.classList.contains('btn-accept')) {
+  //   if (e.target.classList.contains('btn-accept')) {
    
-      let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-      let previousOrders = JSON.parse(localStorage.getItem('previousOrders') || '[]');
+  //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  //     let previousOrders = JSON.parse(localStorage.getItem('previousOrders') || '[]');
 
-      const acceptedOrder = orders.find(o => o.id == orderId);
+  //     const acceptedOrder = orders.find(o => o.id == orderId);
 
-      if (acceptedOrder) {
+  //     if (acceptedOrder) {
       
-        previousOrders.push(acceptedOrder);
-        localStorage.setItem('previousOrders', JSON.stringify(previousOrders));
+  //       previousOrders.push(acceptedOrder);
+  //       localStorage.setItem('previousOrders', JSON.stringify(previousOrders));
 
-        orders = orders.filter(o => o.id != orderId);
-        localStorage.setItem('orders', JSON.stringify(orders));
-      }
+  //       orders = orders.filter(o => o.id != orderId);
+  //       localStorage.setItem('orders', JSON.stringify(orders));
+  //     }
 
-      row.remove();
+  //     row.remove();
 
-      alert("Order #" + orderId + " Accepted and moved to Previous Orders");
-    }
+  //     alert("Order #" + orderId + " Accepted and moved to Previous Orders");
+  //   }
 
-    if (e.target.classList.contains('btn-reject')) {
+  //   if (e.target.classList.contains('btn-reject')) {
     
-      let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-      orders = orders.filter(o => o.id != orderId);
-      localStorage.setItem('orders', JSON.stringify(orders));
+  //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  //     orders = orders.filter(o => o.id != orderId);
+  //     localStorage.setItem('orders', JSON.stringify(orders));
 
      
-      row.remove();
+  //     row.remove();
 
-      alert("Order #" + orderId + " Rejected and removed");
-    }
-  });
+  //     alert("Order #" + orderId + " Rejected and removed");
+  //   }
+  // });
 
   function loadOrders() {
     const orders = JSON.parse(localStorage.getItem('orders') || '[]');
@@ -135,6 +135,68 @@
   }
 
   document.addEventListener('DOMContentLoaded', loadOrders);
+
+  ////
+
+document.addEventListener('click', function(e) {
+  const row = e.target.closest('tr');
+  if (!row) return;
+
+  const orderId = row.cells[0].textContent.replace("#", "");
+
+  if (e.target.classList.contains('btn-accept')) {
+
+    
+    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+
+    const orderIndex = orders.findIndex(o => o.id == orderId);
+    if (orderIndex !== -1) {
+      const order = orders[orderIndex];
+
+    
+      order.status = 'Accepted';
+
+    
+      const deliveryDate = new Date();
+      deliveryDate.setDate(deliveryDate.getDate() + 2);
+      order.deliverAt = deliveryDate.getTime();
+
+      orders[orderIndex] = order;
+      localStorage.setItem('orders', JSON.stringify(orders));
+
+   
+      row.remove();
+
+      alert("Order #" + orderId + " Accepted (status updated in Orders) and removed from Admin table");
+    }
+  }
+
+  if (e.target.classList.contains('btn-reject')) {
+    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    orders = orders.filter(o => o.id != orderId);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    row.remove();
+    alert("Order #" + orderId + " Rejected and removed");
+  }
+});
+
+
+setInterval(() => {
+  let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  let updated = false;
+  const now = new Date().getTime();
+
+  orders.forEach(order => {
+    if(order.status === 'Accepted' && order.deliverAt && now >= order.deliverAt){
+      order.status = 'Delivered';
+      updated = true;
+    }
+  });
+
+  if(updated){
+    localStorage.setItem('orders', JSON.stringify(orders));
+  }
+}, 60000);
 </script>
 
 </body>
