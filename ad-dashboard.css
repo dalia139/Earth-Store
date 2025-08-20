@@ -31,7 +31,7 @@ input, textarea {
 .add-btn {
   width: 100%;
   padding: 10px;
-  background-color: #598b42;
+  background: linear-gradient(to right, #b4e120, #7ca1a2);
   color: white;
    font-size: 25px;
   font-weight:200;
@@ -42,7 +42,7 @@ input, textarea {
 .shop-btn {
   width: 15%;
   padding: 10px;
-  background-color: #598b42;
+  background: linear-gradient(to right, #b4e120, #7ca1a2);
   color: white;
   font-size: 15px;
 font-weight: 100;
@@ -113,7 +113,7 @@ img {
 }
 
 .search-btn {
-  background:#598b42;
+    background: linear-gradient(to right, #b4e120, #7ca1a2);
   border: none;
   color: white;
   height: 31px;
@@ -140,6 +140,7 @@ img {
   .add-btn,
   .shop-btn,
   .search-btn {
+   
     width: 100%;
     margin-top: 10px;
   }

@@ -63,8 +63,7 @@ button {
 
 button {
   color: white;
-  font-weight: bold;
-  background-color: #337fd0;
+  background: linear-gradient(to right, #b4e120, #7ca1a2);
   border: none;
   cursor: pointer;
   transition: background-color 0.3s ease;
