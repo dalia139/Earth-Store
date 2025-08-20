@@ -1,0 +1,110 @@
+/* login.css */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(to right, #ffffff, #cce6e9);
+}
+
+section {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  padding: 25px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to right, #e3ebc9, #b2e3e8);
+}
+
+#loginForm {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.258);
+  border-radius: 8px;
+  box-shadow: 0 5px 15px #849eba;
+ background: linear-gradient(to right, #ffffff, #cce6e9);
+}
+
+#loginForm h2,
+#loginForm p {
+  color: #2c541d;
+  text-align: left;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.register-link a {
+  color: #2c541d;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  color: #0a2139;
+}
+/* common.css */
+input,
+select,
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+  box-sizing: border-box;
+}
+
+button {
+  color: white;
+  font-weight: bold;
+  background-color: #337fd0;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #a4b6c9;
+}
+
+select {
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  box-shadow: 0 5px 12px rgba(31, 108, 191, 0.3);
+}
+/* responsive.css */
+
+
+@media (max-width: 575px) {
+  #loginForm,
+  #registerForm {
+    height: auto;
+    max-width: 100%;
+    box-shadow: none;
+    border: none;
+  }
+
+  #content {
+    flex-direction: column;
+    padding: 10px;
+    height: auto;
+  }
+}
+
+@media (min-width: 575px) and (max-width: 992px) {
+  #registerForm {
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+  }
+}
