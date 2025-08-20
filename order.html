@@ -1,112 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Previous Orders</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, Arial, Helvetica, sans-serif;
-      background: #c7ebae;
-    }
-    .pt-container {
-      padding: 24px;
-      min-height: 100vh;
-    }
-    .pt-title {
-      font-size: 26px;
-      margin-bottom: 18px;
-      color: #1f2937;
-      text-align: center;
-    }
-    .pt-table-wrapper {
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0,0,0,.08);
-      overflow-x: auto;
-      padding: 15px;
-    }
-    .pt-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 700px;
-      font-size: 14px;
-      color: #374151;
-    }
-    .pt-table th,
-    .pt-table td {
-      padding: 12px 15px;
-      text-align: center;
-      border-bottom: 1px solid #ddd;
-      white-space: nowrap;
-    }
-    .pt-table th {
-      background: #eef3e7;
-      font-weight: 600;
-      color: #111827;
-    }
-    .pt-table tbody tr:hover {
-      background: #fafafa;
-    }
-    .pt-table td img {
-      width: 50px;
-      height: 50px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-    }
-    .pt-badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-block;
-    }
-    .pt-badge--delivered {
-      background: #e8f7ee;
-      color: #1e7a3b;
-      border: 1px solid #bfe8cf;
-    }
-    .pt-badge--processing {
-      background: #fff8e7;
-      color: #7a5b1e;
-      border: 1px solid #f5df9b;
-    }
-    .pt-badge--cancelled {
-      background: #fdeaea;
-      color: #9b1c1c;
-      border: 1px solid #f5b5b5;
-    }
-    @media (max-width: 768px) {
-      .pt-container { padding: 16px; }
-      .pt-table th, .pt-table td { padding: 10px 8px; font-size: 13px; }
-      .pt-table td img { width: 40px; height: 40px; }
-      .pt-title { font-size: 22px; }
-    }
-  </style>
-</head>
-<body>
-  <main class="pt-container">
-    <h1 class="pt-title">Previous Orders</h1>
-    <div class="pt-table-wrapper">
-      <table class="pt-table">
-        <thead>
-          <tr>
-            <th>Order #</th>
-            <th>Items</th>
-            <th>Total</th>
-            <th>Date</th>
-            <th>Images</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="ordersTableBody">
-         
-        </tbody>
-      </table>
-    </div>
-  </main>
-  <script src="previouse.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Previous Orders</title>
+    <link rel="stylesheet" href="cart-panel.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, Arial, Helvetica, sans-serif;
+        background: #c7ebae;
+      }
+      .pt-container {
+        padding: 24px;
+        min-height: 100vh;
+      }
+      .pt-title {
+        font-size: 26px;
+        margin-bottom: 18px;
+        color: #1f2937;
+        text-align: center;
+      }
+      .pt-table-wrapper {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        overflow-x: auto;
+        padding: 15px;
+      }
+      .pt-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+        font-size: 14px;
+        color: #374151;
+      }
+      .pt-table th,
+      .pt-table td {
+        padding: 12px 15px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+        white-space: nowrap;
+      }
+      .pt-table th {
+        background: #eef3e7;
+        font-weight: 600;
+        color: #111827;
+      }
+      .pt-table tbody tr:hover {
+        background: #fafafa;
+      }
+      .pt-table td img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+      }
+      .pt-badge {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .pt-badge--delivered {
+        background: #e8f7ee;
+        color: #1e7a3b;
+        border: 1px solid #bfe8cf;
+      }
+      .pt-badge--processing {
+        background: #fff8e7;
+        color: #7a5b1e;
+        border: 1px solid #f5df9b;
+      }
+      .pt-badge--cancelled {
+        background: #fdeaea;
+        color: #9b1c1c;
+        border: 1px solid #f5b5b5;
+      }
+      @media (max-width: 768px) {
+        .pt-container {
+          padding: 16px;
+        }
+        .pt-table th,
+        .pt-table td {
+          padding: 10px 8px;
+          font-size: 13px;
+        }
+        .pt-table td img {
+          width: 40px;
+          height: 40px;
+        }
+        .pt-title {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="navbarEarth"></div>
+    <script>
+      fetch("navebar.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("navbarEarth").innerHTML = data;
+        });
+    </script>
+    <main class="pt-container">
+      <h1 class="pt-title">Previous Orders</h1>
+      <div class="pt-table-wrapper">
+        <table class="pt-table">
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Date</th>
+              <th>Images</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+    <script src="previouse.js"></script>
+    <div id="footer"></div>
+    <script>
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+        });
+    </script>
+    <div id="cart-placeholder"></div>
+
+    <script>
+      fetch("cart-panel.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("cart-placeholder").innerHTML = data;
+
+          // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
+          const openBtn = document.getElementById("openCart");
+          const closeBtn = document.getElementById("closeCart");
+          const cartPanel = document.getElementById("cartPanel");
+
+          if (openBtn && closeBtn && cartPanel) {
+            openBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              cartPanel.classList.add("open");
+            });
+
+            closeBtn.addEventListener("click", () => {
+              cartPanel.classList.remove("open");
+            });
+          } else {
+            console.warn(
+              "عنصر من عناصر الكارت مش موجود: openCart, closeCart أو cartPanel"
+            );
+          }
+        })
+        .catch((err) => {
+          console.error("فشل تحميل cart-panel.html:", err);
+        });
+    </script>
+  </body>
 </html>

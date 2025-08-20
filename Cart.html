@@ -1,186 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cart — Earth Store</title>
-<style>
-    body {
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart — Earth Store</title>
+    <link rel="stylesheet" href="cart-panel.css" />
+    <style>
+      body {
         font-family: Arial, sans-serif;
         margin: 0;
         background-color: #fff;
         color: #000;
-    }
-   
-    .cart-container {
+      }
+
+      .cart-container {
         padding: 5%;
-    }
-    table {
+      }
+      table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 20px;
-    }
-    table th, table td {
+      }
+      table th,
+      table td {
         border-bottom: 1px solid #eee;
         padding: 15px;
         text-align: left;
-    }
-    table th {
+      }
+      table th {
         background-color: #fafafa;
-    }
-    .product-info {
+      }
+      .product-info {
         display: flex;
         align-items: center;
         gap: 10px;
-    }
-    .product-info img {
+      }
+      .product-info img {
         width: 50px;
         height: auto;
-    }
-    .btn {
+      }
+      .btn {
         padding: 10px 16px;
         border: 1px solid #eee8e8;
         cursor: pointer;
-    }
-    .btn-primary {
+      }
+      .btn-primary {
         background-color: #1f8f74;
         color: #fff;
         border: none;
         padding: 10px;
-    }
-    .cart-bottom {
+      }
+      .cart-bottom {
         display: flex;
         justify-content: flex-end;
         gap: 20px;
         margin-top: 20px;
         flex-wrap: wrap;
-    }
-  
-    .cart-total {
+      }
+
+      .cart-total {
         border: 1px solid #ccc;
         padding: 20px;
         border-radius: 4px;
         width: 250px;
-    }
-    .cart-total p {
+      }
+      .cart-total p {
         margin: 10px 0;
-    }
-</style>
-</head>
-<body>
-
-
-<div class="cart-container">
-
-
-    <table>
+      }
+    </style>
+  </head>
+  <body>
+    <div id="navbarEarth"></div>
+    <script>
+      fetch("navebar.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("navbarEarth").innerHTML = data;
+        });
+    </script>
+    <div class="cart-container">
+      <table>
         <thead>
-            <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Subtotal</th>
-            </tr>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
         </thead>
         <tbody>
-            <tr>
-                <td class="product-info">
-                    <img src="hero.jpg" alt="Poster V1">
-                    Poster V1
-                </td>
-                <td>$23</td>
-                <td>
-                    <select>
-                        <option>01</option>
-                        <option>02</option>
-                        <option>03</option>
-                    </select>
-                </td>
-                <td>$23</td>
-            </tr>
-            <tr>
-                <td class="product-info">
-                    <img src="صورة1.jpg" alt="Poster V5">
-                    Poster V5
-                </td>
-                <td>$17</td>
-                <td>
-                    <select>
-                        <option>01</option>
-                        <option selected>02</option>
-                        <option>03</option>
-                    </select>
-                </td>
-                <td>$17</td>
-            </tr>
+          <tr>
+            <td class="product-info">
+              <img src="hero.jpg" alt="Poster V1" />
+              Poster V1
+            </td>
+            <td>$23</td>
+            <td>
+              <select>
+                <option>01</option>
+                <option>02</option>
+                <option>03</option>
+              </select>
+            </td>
+            <td>$23</td>
+          </tr>
+          <tr>
+            <td class="product-info">
+              <img src="صورة1.jpg" alt="Poster V5" />
+              Poster V5
+            </td>
+            <td>$17</td>
+            <td>
+              <select>
+                <option>01</option>
+                <option selected>02</option>
+                <option>03</option>
+              </select>
+            </td>
+            <td>$17</td>
+          </tr>
         </tbody>
-    </table>
-<!-- لازم يتكتب  اسم ملف الshop هنا -->
-    <div>
-        <button class="btn"  onclick="window.location.href='shop.html'">Return To Shop</button> 
-    </div>
+      </table>
+      <!-- لازم يتكتب  اسم ملف الshop هنا -->
+      <div>
+        <button class="btn" onclick="window.location.href='shop.html'">
+          Return To Shop
+        </button>
+      </div>
 
-    <div class="cart-bottom">
- 
+      <div class="cart-bottom">
         <div class="cart-total">
-            <h3>Cart Total</h3>
-            <p>Subtotal: $40</p>
-            <p>Shipping: Free-48h delivery</p>
-            <p><strong>Total: $40</strong></p>
-            <button class="btn-primary" style="width:100%;" onclick="proceedToCheckout()">
-  Proceed to Checkout
-</button>
+          <h3>Cart Total</h3>
+          <p>Subtotal: $40</p>
+          <p>Shipping: Free-48h delivery</p>
+          <p><strong>Total: $40</strong></p>
+          <button
+            class="btn-primary"
+            style="width: 100%"
+            onclick="proceedToCheckout()"
+          >
+            Proceed to Checkout
+          </button>
         </div>
+      </div>
     </div>
-</div>
-<script>
-function updateCartTotals() {
-  let rows = document.querySelectorAll("tbody tr");
-  let subtotalAll = 0;
+    <script>
+      function updateCartTotals() {
+        let rows = document.querySelectorAll("tbody tr");
+        let subtotalAll = 0;
 
-  rows.forEach(row => {
-    let price = parseFloat(row.cells[1].innerText.replace("$", ""));
-    let quantity = parseInt(row.querySelector("select").value);
-    let subtotal = price * quantity;
-    row.cells[3].innerText = "$" + subtotal;
-    subtotalAll += subtotal;
-  });
+        rows.forEach((row) => {
+          let price = parseFloat(row.cells[1].innerText.replace("$", ""));
+          let quantity = parseInt(row.querySelector("select").value);
+          let subtotal = price * quantity;
+          row.cells[3].innerText = "$" + subtotal;
+          subtotalAll += subtotal;
+        });
 
-  document.querySelector(".cart-total p:nth-child(2)").innerText = "Subtotal: $" + subtotalAll;
-  document.querySelector(".cart-total p:nth-child(3)").innerText = "Shipping: Free";
-  document.querySelector(".cart-total p strong").innerText = "Total: $" + subtotalAll;
-}
+        document.querySelector(".cart-total p:nth-child(2)").innerText =
+          "Subtotal: $" + subtotalAll;
+        document.querySelector(".cart-total p:nth-child(3)").innerText =
+          "Shipping: Free";
+        document.querySelector(".cart-total p strong").innerText =
+          "Total: $" + subtotalAll;
+      }
 
-document.querySelectorAll("tbody select").forEach(select => {
-  select.addEventListener("change", updateCartTotals);
-});
+      document.querySelectorAll("tbody select").forEach((select) => {
+        select.addEventListener("change", updateCartTotals);
+      });
 
-function proceedToCheckout() {
-  let rows = document.querySelectorAll("tbody tr");
-  let cartItems = [];
+      function proceedToCheckout() {
+        let rows = document.querySelectorAll("tbody tr");
+        let cartItems = [];
 
-  rows.forEach(row => {
-    let product = row.querySelector(".product-info").innerText.trim();
-    let price = row.cells[1].innerText.trim();
-    let quantity = row.querySelector("select").value;
-    let subtotal = row.cells[3].innerText.trim();
+        rows.forEach((row) => {
+          let product = row.querySelector(".product-info").innerText.trim();
+          let price = row.cells[1].innerText.trim();
+          let quantity = row.querySelector("select").value;
+          let subtotal = row.cells[3].innerText.trim();
 
-    cartItems.push({
-      product,
-      price,
-      quantity,
-      subtotal,
-      img: row.querySelector("img").getAttribute("src")
-    });
-  });
+          cartItems.push({
+            product,
+            price,
+            quantity,
+            subtotal,
+            img: row.querySelector("img").getAttribute("src"),
+          });
+        });
 
-  localStorage.setItem("cartItems", JSON.stringify(cartItems));
-  window.location.href = "checkout.html"; 
-}
+        localStorage.setItem("cartItems", JSON.stringify(cartItems));
+        window.location.href = "checkout.html";
+      }
 
-window.addEventListener("load", updateCartTotals);
-</script>
+      window.addEventListener("load", updateCartTotals);
+    </script>
+    <div id="footer"></div>
+    <script>
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+        });
+    </script>
+    <div id="cart-placeholder"></div>
 
+    <script>
+      fetch("cart-panel.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("cart-placeholder").innerHTML = data;
 
-</body>
+          // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
+          const openBtn = document.getElementById("openCart");
+          const closeBtn = document.getElementById("closeCart");
+          const cartPanel = document.getElementById("cartPanel");
+
+          if (openBtn && closeBtn && cartPanel) {
+            openBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              cartPanel.classList.add("open");
+            });
+
+            closeBtn.addEventListener("click", () => {
+              cartPanel.classList.remove("open");
+            });
+          } else {
+            console.warn(
+              "عنصر من عناصر الكارت مش موجود: openCart, closeCart أو cartPanel"
+            );
+          }
+        })
+        .catch((err) => {
+          console.error("فشل تحميل cart-panel.html:", err);
+        });
+    </script>
+  </body>
 </html>

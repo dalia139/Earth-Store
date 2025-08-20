@@ -1,5 +1,6 @@
 *{
       box-sizing: border-box;
+      background: linear-gradient(to right, #ffffff, #cce6e9);
     }
 
     body {
@@ -11,6 +12,7 @@
 
   #main {
        background-image: url(images/image1.jpg);
+       opacity: 95%;
        background-size: cover;
        background-repeat: no-repeat;
       display: flex;

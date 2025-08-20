@@ -13,7 +13,7 @@
     />
     <link rel="stylesheet" href="home.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
-    <link rel="stylesheet" href="About page.html">
+    <link rel="stylesheet" href="cart-panel.css" />
 </head>
 <body>
   <div class="cover-img" ><img src="WhatsApp Image 2025-08-13 at 19.28.15_df481f49.jpg" alt="cover image" class="bg-img"></div>
@@ -27,6 +27,8 @@
             document.getElementById("navbarEarth").innerHTML = data;
           });
       </script>
+
+   
     </header>
 
     </div>
@@ -94,5 +96,33 @@
         });
     </script>
     <script src="ad-dashboard.js"></script>
+
+<div id="cart-placeholder"></div>
+
+<script>
+  fetch("cart-panel.html")
+    .then((res) => res.text())
+    .then((data) => {
+      document.getElementById("cart-placeholder").innerHTML = data;
+
+      // لازم نستنّى لما يتضاف الكارت ونفعّل الكود بتاعه
+      const openBtn = document.getElementById("openCart");
+      const closeBtn = document.getElementById("closeCart");
+      const cartPanel = document.getElementById("cartPanel");
+
+      if (openBtn && closeBtn && cartPanel) {
+        openBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          cartPanel.classList.add("open");
+        });
+
+        closeBtn.addEventListener("click", () => {
+          cartPanel.classList.remove("open");
+        });
+      }
+    });
+</script>
+
+
 </body>
 </html> 

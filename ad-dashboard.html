@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>admin Dashboard</title>
     <link rel="stylesheet" href="ad-dashboard.css" />
+    <link rel="stylesheet" href="cart-panel.css" />
   </head>
 
   <body>
@@ -17,7 +18,16 @@
         });
     </script>
     <div class="container">
-      <h1 style="color: #6aa84f">Admin Dashboard</h1>
+      <h1
+        style="
+          color: #2c541d;
+          display: flex;
+          justify-content: center;
+          font-family: Roboto, sans-serif;
+        "
+      >
+        Admin Dashboard
+      </h1>
 
       <!-- Search -->
       <div class="search-container">
@@ -30,7 +40,9 @@
         <button class="search-btn">🔍</button>
       </div>
       <div style="position: relative">
-        <button class="shop-btn"><a href="shop.html">Go To Shop</a></button>
+        <button class="shop-btn">
+          <a href="orders-admin.html">Order Management</a>
+        </button>
       </div>
       <!-- Product Form -->
       <div class="form">
@@ -59,6 +71,7 @@
         <tbody id="productList1"></tbody>
       </table>
     </div>
+
     <div id="footer"></div>
     <script>
       fetch("footer.html")
@@ -67,6 +80,39 @@
           document.getElementById("footer").innerHTML = data;
         });
     </script>
+    <div id="cart-placeholder"></div>
+
+    <script>
+      fetch("cart-panel.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("cart-placeholder").innerHTML = data;
+
+          // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
+          const openBtn = document.getElementById("openCart");
+          const closeBtn = document.getElementById("closeCart");
+          const cartPanel = document.getElementById("cartPanel");
+
+          if (openBtn && closeBtn && cartPanel) {
+            openBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              cartPanel.classList.add("open");
+            });
+
+            closeBtn.addEventListener("click", () => {
+              cartPanel.classList.remove("open");
+            });
+          } else {
+            console.warn(
+              "عنصر من عناصر الكارت مش موجود: openCart, closeCart أو cartPanel"
+            );
+          }
+        })
+        .catch((err) => {
+          console.error("فشل تحميل cart-panel.html:", err);
+        });
+    </script>
+    >
     <script src="ad-dashboard.js"></script>
   </body>
 </html>

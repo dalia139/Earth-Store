@@ -13,19 +13,20 @@
       referrerpolicy="no-referrer"
     />
     <link rel="stylesheet" href="about us.css" />
+    <link rel="stylesheet" href="cart-panel.css" />
+    <link rel="stylesheet" href="navebar.css" />
   </head>
 
   <body>
-    <header>
-      <div id="navbarEarth"></div>
-      <script>
-        fetch("navebar.html")
-          .then((res) => res.text())
-          .then((data) => {
-            document.getElementById("navbarEarth").innerHTML = data;
-          });
-      </script>
-    </header>
+    <div id="navbarEarth"></div>
+    <script>
+      fetch("navebar.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("navbarEarth").innerHTML = data;
+        });
+    </script>
+
     <div class="background">
       <p style="text-wrap: wrap" id="whoWE">WHO ARE WE?</p>
       <h2 style="height: auto"></h2>
@@ -107,6 +108,38 @@
         .then((res) => res.text())
         .then((data) => {
           document.getElementById("footer").innerHTML = data;
+        });
+    </script>
+    <div id="cart-placeholder"></div>
+
+    <script>
+      fetch("cart-panel.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("cart-placeholder").innerHTML = data;
+
+          // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
+          const openBtn = document.getElementById("openCart");
+          const closeBtn = document.getElementById("closeCart");
+          const cartPanel = document.getElementById("cartPanel");
+
+          if (openBtn && closeBtn && cartPanel) {
+            openBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              cartPanel.classList.add("open");
+            });
+
+            closeBtn.addEventListener("click", () => {
+              cartPanel.classList.remove("open");
+            });
+          } else {
+            console.warn(
+              "عنصر من عناصر الكارت مش موجود: openCart, closeCart أو cartPanel"
+            );
+          }
+        })
+        .catch((err) => {
+          console.error("فشل تحميل cart-panel.html:", err);
         });
     </script>
   </body>

@@ -1,126 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin Dashboard</title>
-  <style>
-    :root {
-      --bg:#f6f7f9; --sidebar-bg:#fdfdfd; --sidebar-hover:#1f8f74; --card:#fff; --text-green:#1f8f74;
-    }
-    body { margin:0; font-family:Arial,sans-serif; display:flex; height:100vh; background:var(--bg); }
-    .sidebar { width:220px; background:var(--sidebar-bg); color:var(--text-green); display:flex; flex-direction:column; padding:20px; border-right:1px solid #ddd; }
-    .logo { margin-bottom:30px; font-size:24px; font-weight:bold; color:#151212; }
-    .menu { flex-grow:1; }
-    .menu a { display:block; padding:12px; color:var(--text-green); text-decoration:none; margin-bottom:10px; border-radius:8px; font-weight:500; }
-    .menu a:hover { background:var(--sidebar-hover); color:#fff; }
-    .logout { margin-top:auto; background:#e74c3c; color:#fff; border:none; padding:12px; border-radius:8px; cursor:pointer; font-weight:700; }
-    .logout:hover { background:#c0392b; }
-    .main { flex-grow:1; padding:20px; overflow-y:auto; }
-    .orders { background:var(--card); box-shadow:0 2px 5px rgba(0,0,0,.1); padding:15px; overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; min-width:700px; }
-    th, td { padding:10px; border-bottom:1px solid #ddd; text-align:left; }
-    th { background:#f1f1f1; }
-    .btn { padding:6px 12px; border:none; cursor:pointer; color:#fff; }
-    .btn-accept { background:#1f8f74; } .btn-accept:hover{ background:#166653; }
-    .btn-reject { background:#e74c3c; } .btn-reject:hover{ background:#c0392b; }
-  </style>
-</head>
-<body>
-  <div class="sidebar">
-    <div class="logo">EARTH STORE</div>
-    <div class="menu" style="font-size: 20px;">
-      <a href="#">Dashboard</a>
-      <a href="orders-admin.html">Orders</a>
-    </div>
-    <button class="logout">Logout</button>
-  </div>
-
-  <div class="main">
-    <h2>Orders Management</h2>
-    <div class="orders">
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Customer</th>
-            <th>Order</th>
-            <th>Price</th>
-            <th>Address</th>
-            <th>Phone-N</th>
-            <th>Date</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="ordersTableBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-<script>
-  // document.addEventListener('click', function(e) {
-  //   const row = e.target.closest('tr');
-  //   if (!row) return;
-
-  //   const orderId = row.cells[0].textContent.replace("#", "");
-
-  //   if (e.target.classList.contains('btn-accept')) {
-   
-  //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-  //     let previousOrders = JSON.parse(localStorage.getItem('previousOrders') || '[]');
-
-  //     const acceptedOrder = orders.find(o => o.id == orderId);
-
-  //     if (acceptedOrder) {
-      
-  //       previousOrders.push(acceptedOrder);
-  //       localStorage.setItem('previousOrders', JSON.stringify(previousOrders));
-
-  //       orders = orders.filter(o => o.id != orderId);
-  //       localStorage.setItem('orders', JSON.stringify(orders));
-  //     }
-
-  //     row.remove();
-
-  //     alert("Order #" + orderId + " Accepted and moved to Previous Orders");
-  //   }
-
-  //   if (e.target.classList.contains('btn-reject')) {
-    
-  //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-  //     orders = orders.filter(o => o.id != orderId);
-  //     localStorage.setItem('orders', JSON.stringify(orders));
-
-     
-  //     row.remove();
-
-  //     alert("Order #" + orderId + " Rejected and removed");
-  //   }
-  // });
-
-  function loadOrders() {
-    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
-    const tbody = document.getElementById('ordersTableBody');
-
-    orders.forEach(order => {
-      const tr = document.createElement('tr');
-
-   
-      let dateOnly = order.deliveryTime;
-      if (dateOnly) {
-        if (dateOnly.includes("T")) {
-          dateOnly = dateOnly.split("T")[0];
-        } else if (dateOnly.includes(" ")) {
-          dateOnly = dateOnly.split(" ")[0];
-        }
-      } else {
-        dateOnly = "N/A";
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="cart-panel.css" />
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --sidebar-bg: #fdfdfd;
+        --sidebar-hover: #1f8f74;
+        --card: #fff;
+        --text-green: #1f8f74;
       }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        height: 100vh;
+        background: var(--bg);
+      }
+      .sidebar {
+        width: 220px;
+        background: var(--sidebar-bg);
+        color: var(--text-green);
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border-right: 1px solid #ddd;
+      }
+      .logo {
+        margin-bottom: 30px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #151212;
+      }
+      .menu {
+        flex-grow: 1;
+      }
+      .menu a {
+        display: block;
+        padding: 12px;
+        color: var(--text-green);
+        text-decoration: none;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        font-weight: 500;
+      }
+      .menu a:hover {
+        background: var(--sidebar-hover);
+        color: #fff;
+      }
+      .logout {
+        margin-top: auto;
+        background: #e74c3c;
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .logout:hover {
+        background: #c0392b;
+      }
+      .main {
+        flex-grow: 1;
+        padding: 20px;
+        overflow-y: auto;
+      }
+      .orders {
+        background: var(--card);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+      }
+      th {
+        background: #f1f1f1;
+      }
+      .btn {
+        padding: 6px 12px;
+        border: none;
+        cursor: pointer;
+        color: #fff;
+      }
+      .btn-accept {
+        background: #1f8f74;
+      }
+      .btn-accept:hover {
+        background: #166653;
+      }
+      .btn-reject {
+        background: #e74c3c;
+      }
+      .btn-reject:hover {
+        background: #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="navbarEarth"></div>
+    <script>
+      fetch("navebar.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("navbarEarth").innerHTML = data;
+        });
+    </script>
+    <div class="sidebar">
+      <div class="logo">EARTH STORE</div>
+      <div class="menu" style="font-size: 20px">
+        <a href="#">Dashboard</a>
+        <a href="orders-admin.html">Orders</a>
+      </div>
+      <button class="logout">Logout</button>
+    </div>
 
-      tr.innerHTML = `
+    <div class="main">
+      <h2>Orders Management</h2>
+      <div class="orders">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Order</th>
+              <th>Price</th>
+              <th>Address</th>
+              <th>Phone-N</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      // document.addEventListener('click', function(e) {
+      //   const row = e.target.closest('tr');
+      //   if (!row) return;
+
+      //   const orderId = row.cells[0].textContent.replace("#", "");
+
+      //   if (e.target.classList.contains('btn-accept')) {
+
+      //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      //     let previousOrders = JSON.parse(localStorage.getItem('previousOrders') || '[]');
+
+      //     const acceptedOrder = orders.find(o => o.id == orderId);
+
+      //     if (acceptedOrder) {
+
+      //       previousOrders.push(acceptedOrder);
+      //       localStorage.setItem('previousOrders', JSON.stringify(previousOrders));
+
+      //       orders = orders.filter(o => o.id != orderId);
+      //       localStorage.setItem('orders', JSON.stringify(orders));
+      //     }
+
+      //     row.remove();
+
+      //     alert("Order #" + orderId + " Accepted and moved to Previous Orders");
+      //   }
+
+      //   if (e.target.classList.contains('btn-reject')) {
+
+      //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      //     orders = orders.filter(o => o.id != orderId);
+      //     localStorage.setItem('orders', JSON.stringify(orders));
+
+      //     row.remove();
+
+      //     alert("Order #" + orderId + " Rejected and removed");
+      //   }
+      // });
+
+      function loadOrders() {
+        const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+        const tbody = document.getElementById("ordersTableBody");
+
+        orders.forEach((order) => {
+          const tr = document.createElement("tr");
+
+          let dateOnly = order.deliveryTime;
+          if (dateOnly) {
+            if (dateOnly.includes("T")) {
+              dateOnly = dateOnly.split("T")[0];
+            } else if (dateOnly.includes(" ")) {
+              dateOnly = dateOnly.split(" ")[0];
+            }
+          } else {
+            dateOnly = "N/A";
+          }
+
+          tr.innerHTML = `
         <td>#${order.id}</td>
         <td>${order.customer}</td>
-        <td>${order.items || order.order || ''}</td>
+        <td>${order.items || order.order || ""}</td>
         <td>${order.price}</td>
         <td>${order.address}</td>
         <td>${order.phone}</td>
@@ -130,74 +219,108 @@
           <button class="btn btn-reject">Reject</button>
         </td>
       `;
-      tbody.appendChild(tr);
-    });
-  }
+          tbody.appendChild(tr);
+        });
+      }
 
-  document.addEventListener('DOMContentLoaded', loadOrders);
+      document.addEventListener("DOMContentLoaded", loadOrders);
 
-  ////
+      ////
 
-document.addEventListener('click', function(e) {
-  const row = e.target.closest('tr');
-  if (!row) return;
+      document.addEventListener("click", function (e) {
+        const row = e.target.closest("tr");
+        if (!row) return;
 
-  const orderId = row.cells[0].textContent.replace("#", "");
+        const orderId = row.cells[0].textContent.replace("#", "");
 
-  if (e.target.classList.contains('btn-accept')) {
+        if (e.target.classList.contains("btn-accept")) {
+          let orders = JSON.parse(localStorage.getItem("orders") || "[]");
 
-    
-    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+          const orderIndex = orders.findIndex((o) => o.id == orderId);
+          if (orderIndex !== -1) {
+            const order = orders[orderIndex];
 
-    const orderIndex = orders.findIndex(o => o.id == orderId);
-    if (orderIndex !== -1) {
-      const order = orders[orderIndex];
+            order.status = "Accepted";
 
-    
-      order.status = 'Accepted';
+            const deliveryDate = new Date();
+            deliveryDate.setDate(deliveryDate.getDate() + 2);
+            order.deliverAt = deliveryDate.getTime();
 
-    
-      const deliveryDate = new Date();
-      deliveryDate.setDate(deliveryDate.getDate() + 2);
-      order.deliverAt = deliveryDate.getTime();
+            orders[orderIndex] = order;
+            localStorage.setItem("orders", JSON.stringify(orders));
 
-      orders[orderIndex] = order;
-      localStorage.setItem('orders', JSON.stringify(orders));
+            row.remove();
 
-   
-      row.remove();
+            alert(
+              "Order #" +
+                orderId +
+                " Accepted (status updated in Orders) and removed from Admin table"
+            );
+          }
+        }
 
-      alert("Order #" + orderId + " Accepted (status updated in Orders) and removed from Admin table");
-    }
-  }
+        if (e.target.classList.contains("btn-reject")) {
+          let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+          orders = orders.filter((o) => o.id != orderId);
+          localStorage.setItem("orders", JSON.stringify(orders));
+          row.remove();
+          alert("Order #" + orderId + " Rejected and removed");
+        }
+      });
 
-  if (e.target.classList.contains('btn-reject')) {
-    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-    orders = orders.filter(o => o.id != orderId);
-    localStorage.setItem('orders', JSON.stringify(orders));
-    row.remove();
-    alert("Order #" + orderId + " Rejected and removed");
-  }
-});
+      setInterval(() => {
+        let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+        let updated = false;
+        const now = new Date().getTime();
 
+        orders.forEach((order) => {
+          if (
+            order.status === "Accepted" &&
+            order.deliverAt &&
+            now >= order.deliverAt
+          ) {
+            order.status = "Delivered";
+            updated = true;
+          }
+        });
 
-setInterval(() => {
-  let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-  let updated = false;
-  const now = new Date().getTime();
+        if (updated) {
+          localStorage.setItem("orders", JSON.stringify(orders));
+        }
+      }, 60000);
+    </script>
 
-  orders.forEach(order => {
-    if(order.status === 'Accepted' && order.deliverAt && now >= order.deliverAt){
-      order.status = 'Delivered';
-      updated = true;
-    }
-  });
+    <div id="cart-placeholder"></div>
 
-  if(updated){
-    localStorage.setItem('orders', JSON.stringify(orders));
-  }
-}, 60000);
-</script>
+    <script>
+      fetch("cart-panel.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("cart-placeholder").innerHTML = data;
 
-</body>
+          // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
+          const openBtn = document.getElementById("openCart");
+          const closeBtn = document.getElementById("closeCart");
+          const cartPanel = document.getElementById("cartPanel");
+
+          if (openBtn && closeBtn && cartPanel) {
+            openBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              cartPanel.classList.add("open");
+            });
+
+            closeBtn.addEventListener("click", () => {
+              cartPanel.classList.remove("open");
+            });
+          } else {
+            console.warn(
+              "عنصر من عناصر الكارت مش موجود: openCart, closeCart أو cartPanel"
+            );
+          }
+        })
+        .catch((err) => {
+          console.error("فشل تحميل cart-panel.html:", err);
+        });
+    </script>
+  </body>
 </html>

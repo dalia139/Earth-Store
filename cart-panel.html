@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Earth Store | Cart</title>
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- رابط ملف CSS -->
+    <link rel="stylesheet" href="cart-panel.css" />
+  </head>
+  <body>
+    <!-- ✅ Cart Panel -->
+    <aside class="cart" id="cartPanel">
+      <header class="cart__header">
+        <h2 class="cart__title">Shopping Cart</h2>
+        <button class="cart__close" id="closeCart">✕</button>
+      </header>
+
+      <section class="cart__items">
+        <!-- مثال على منتج -->
+        <article class="item">
+          <img class="item__thumb" src="postcard.jpg" alt="Postcard" />
+          <div class="item__body">
+            <h3 class="item__title">Postcard V1</h3>
+            <p class="item__meta">2 × $23.99</p>
+          </div>
+          <button class="item__remove">✕</button>
+        </article>
+      </section>
+
+      <footer class="cart__footer">
+        <div class="subtotal">
+          <span>Subtotal:</span>
+          <span>$47.98</span>
+        </div>
+        <button class="btn"><a href="Cart.html">VIEW CART</a></button>
+        <button class="btn"><a href="checkout.html">CHECKOUT</a></button>
+      </footer>
+    </aside>
+
+    <!-- ✅ Script to control the cart panel -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const openBtn = document.getElementById("openCart");
+        const closeBtn = document.getElementById("closeCart");
+        const cartPanel = document.getElementById("cartPanel");
+
+        if (openBtn && closeBtn && cartPanel) {
+          openBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            cartPanel.classList.add("open");
+          });
+
+          closeBtn.addEventListener("click", () => {
+            cartPanel.classList.remove("open");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

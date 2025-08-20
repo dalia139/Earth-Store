@@ -1,0 +1,166 @@
+:root {
+  --green: #5aa043;
+  --green-dark: #4a8838;
+  --text: #111;
+  --muted: #7a7a7a;
+  --border: #e5e5e5;
+  --panel: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* General Reset */
+body {
+  margin: 0;
+  padding-top: 100px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: #fff;
+}
+
+/* ✅ Cart Panel */
+.cart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 380px;
+  height: 100%;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  transform: translateX(110%);
+  transition: transform 0.35s ease;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  z-index: 1010;
+}
+
+.cart.open {
+  transform: translateX(0);
+}
+
+.cart__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgb(44, 84, 29);
+  margin: 0;
+}
+
+.cart__close {
+  background: transparent;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+  color: #6b6b6b;
+}
+
+.cart__close:hover {
+  color: #222;
+}
+
+.cart__items {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.item + .item {
+  border-top: 1px solid var(--border);
+}
+
+.item__thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.item__body {
+  flex: 1;
+}
+
+.item__title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.item__meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.item__remove {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  color: var(--green);
+  cursor: pointer;
+}
+
+/*  Cart Footer */
+.cart__footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 20px 20px;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn + .btn {
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: var(--green-dark);
+}
+
+/*  Responsive Design */
+@media (max-width: 768px) {
+  .cart {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .item__title {
+    font-size: 14px;
+  }
+
+  .item__meta {
+    font-size: 12px;
+  }
+}

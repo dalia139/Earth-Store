@@ -6,8 +6,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 25px 50px;
-  background-color: #f1f1f1;
-  border-top: 1px solid #ccc;
+  background-color: #fffafa;
   color: #333;
   font-family: 'Arial', sans-serif;
 }
@@ -25,9 +24,11 @@
 }
 
 .footer-logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #6AA84F;
+text-align: center;
+  font-family: Roboto, sans-serif;
+  font-size: 23px;
+  font-weight: 300;
+  color: #2C541D;
 }
 
 .footer-copy {

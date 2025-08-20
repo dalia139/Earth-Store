@@ -1,15 +1,17 @@
 body {
-  font-family: Arial;
+  font-family: Roboto, sans-serif;
   background: #f6f6f6;
+  color: #2c541d;
   margin: 0;
   padding: 20px;
 }
 
 .container {
-  max-width: 90%;
+  max-width: 100%;
   margin: auto;
   background: white;
   padding: 20px;
+  margin-top: 2%;
   border-radius: 8px;
 }
 
@@ -29,7 +31,7 @@ input, textarea {
 .add-btn {
   width: 100%;
   padding: 10px;
-  background-color: #6AA84F;
+  background-color: #598b42;
   color: white;
    font-size: 25px;
   font-weight:200;
@@ -40,7 +42,7 @@ input, textarea {
 .shop-btn {
   width: 15%;
   padding: 10px;
-  background-color: #6AA84F;
+  background-color: #598b42;
   color: white;
   font-size: 15px;
 font-weight: 100;
@@ -79,8 +81,8 @@ img {
 }
 
 .edit-btn {
-  background-color:#6AA84F;
-  color: rgb(242, 242, 242);
+  background-color:#53cb1f;
+  color: rgb(255, 254, 254);
     border: none;
     width: 40px;
     height: 25px;
@@ -89,8 +91,8 @@ img {
 }
 
 .delete-btn {
-  background-color: red;
-  color: rgb(239, 235, 235);
+  background-color: rgb(205, 25, 25);
+  color: rgb(250, 248, 248);
   border: none;
    width: 50px;
     height: 25px;
@@ -111,7 +113,7 @@ img {
 }
 
 .search-btn {
-  background:#6AA84F;
+  background:#598b42;
   border: none;
   color: white;
   height: 31px;
