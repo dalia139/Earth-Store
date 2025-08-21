@@ -119,9 +119,8 @@
         });
     </script>
     <div class="sidebar">
-      <div class="logo">EARTH STORE</div>
       <div class="menu" style="font-size: 20px">
-        <a href="#">Dashboard</a>
+        <a href="ad-dashboard.html">Dashboard</a>
         <a href="orders-admin.html">Orders</a>
       </div>
       <button class="logout">Logout</button>
@@ -149,45 +148,7 @@
     </div>
 
     <script>
-      // document.addEventListener('click', function(e) {
-      //   const row = e.target.closest('tr');
-      //   if (!row) return;
-
-      //   const orderId = row.cells[0].textContent.replace("#", "");
-
-      //   if (e.target.classList.contains('btn-accept')) {
-
-      //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-      //     let previousOrders = JSON.parse(localStorage.getItem('previousOrders') || '[]');
-
-      //     const acceptedOrder = orders.find(o => o.id == orderId);
-
-      //     if (acceptedOrder) {
-
-      //       previousOrders.push(acceptedOrder);
-      //       localStorage.setItem('previousOrders', JSON.stringify(previousOrders));
-
-      //       orders = orders.filter(o => o.id != orderId);
-      //       localStorage.setItem('orders', JSON.stringify(orders));
-      //     }
-
-      //     row.remove();
-
-      //     alert("Order #" + orderId + " Accepted and moved to Previous Orders");
-      //   }
-
-      //   if (e.target.classList.contains('btn-reject')) {
-
-      //     let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-      //     orders = orders.filter(o => o.id != orderId);
-      //     localStorage.setItem('orders', JSON.stringify(orders));
-
-      //     row.remove();
-
-      //     alert("Order #" + orderId + " Rejected and removed");
-      //   }
-      // });
-
+     
       function loadOrders() {
         const orders = JSON.parse(localStorage.getItem("orders") || "[]");
         const tbody = document.getElementById("ordersTableBody");
@@ -298,7 +259,7 @@
         .then((data) => {
           document.getElementById("cart-placeholder").innerHTML = data;
 
-          // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
+          
           const openBtn = document.getElementById("openCart");
           const closeBtn = document.getElementById("closeCart");
           const cartPanel = document.getElementById("cartPanel");
