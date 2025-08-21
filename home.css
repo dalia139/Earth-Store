@@ -158,3 +158,174 @@ h2 {
   
 }
 
+                     /*  Responsive */
+
+/* الموبايل */
+@media (max-width: 600px) {
+  body {
+    padding-top: 60px;
+    font-size: 14px;
+  }
+
+  /* Hero Section */
+  .hero-section h1 {
+    font-size: 26px;
+  }
+
+  .hero-section p {
+    font-size: 18px;
+  }
+
+  .hero-section button {
+    width: 80%;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  /* Products Grid */
+  .product-grid {
+    grid-template-columns: 1fr; /* عمود واحد */
+    margin-left: 5%;
+    margin-right: 5%;
+    gap: 20px;
+  }
+
+  /* Comments */
+  .comments-container {
+    flex-direction: column;
+    padding: 20px 10px;
+  }
+
+  .comments-container > div {
+    max-width: 100%;
+  }
+
+  /* Purchase Section */
+  .purchase-container p {
+    font-size: 18px;
+  }
+
+  /* Services */
+  .services {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  /* Navbar */
+  .navbar nav,
+  #navbarEarth nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Footer */
+  #footer {
+    text-align: center;
+    padding: 20px;
+  }
+}
+
+/* تابلت */
+@media (min-width: 601px) and (max-width: 992px) {
+  /* Hero Section */
+  .hero-section h1 {
+    font-size: 36px;
+  }
+
+  .hero-section p {
+    font-size: 22px;
+  }
+
+  .hero-section button {
+    width: 60%;
+    height: 45px;
+    font-size: 18px;
+  }
+
+  /* Products Grid */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr); /* عمودين */
+    margin-left: 8%;
+    margin-right: 8%;
+    gap: 30px;
+  }
+
+  /* Comments */
+  .comments-container {
+    gap: 20px;
+  }
+
+  /* Purchase Section */
+  .purchase-container p {
+    font-size: 22px;
+  }
+
+  /* Services */
+  .services {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  /* Navbar */
+  .navbar nav,
+  #navbarEarth nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  /* Footer */
+  #footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+  }
+}
+
+/* لابتوب */
+@media (min-width: 993px) {
+  /* Hero Section */
+  .hero-section h1 {
+    font-size: 48px;
+  }
+
+  .hero-section p {
+    font-size: 28px;
+  }
+
+  /* Products Grid */
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 أعمدة */
+  }
+
+  /* Comments */
+  .comments-container {
+    gap: 30px;
+  }
+
+  /* Purchase Section */
+  .purchase-container p {
+    font-size: 26px;
+  }
+
+  /* Navbar */
+  .navbar nav,
+  #navbarEarth nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Footer */
+  #footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 60px;
+  }
+}
