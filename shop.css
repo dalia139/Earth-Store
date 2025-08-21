@@ -8,14 +8,19 @@ body {
     padding: 0;
 }
 
-.addTocart-btn{  width: 100%;
-  padding: 10px;
-  background-color: #fb810f;
-  color: white;
+  .addTocart-btn {
+  color: rgb(255, 255, 255);
+  background: linear-gradient(to right, #b4e120, #7ca1a2);
   border: none;
-  font-family:sans-serif ;
-  border-radius: 4px;
-  cursor: pointer;}
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 120px;
+  height: 25px;
+  border-radius: 5px;
+  font-weight: 550;
+  
+}
+
 
 .shop-section {
     display: flex;

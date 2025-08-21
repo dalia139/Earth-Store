@@ -7,9 +7,12 @@ body {
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 20px;
+    gap: 50px;
     margin-top: 20px;
+    margin-left: 15%;
+    margin-right: 15%;
 }
+
 
 
 .hero-section{
@@ -39,7 +42,7 @@ body {
 }
 img{
   width: 100%;
-  max-height: 500px;
+  max-height: 650px;
 }
 .products-container{
   display: flex;
@@ -57,8 +60,8 @@ img{
 
 .comments-container {
     display: flex;
-    flex-wrap: wrap;          /* علشان لما الشاشة تصغر التعليقات تنزل تحت */
-    justify-content: center;  /* يوسّطهم في النص */
+    flex-wrap: wrap;          
+    justify-content: center;  
     align-items: flex-start;
     gap: 30px;                 /* مسافة بين التعليقات */
     padding: 40px 20px;
@@ -78,7 +81,7 @@ img{
     width: 80px;
     height: 80px;
     object-fit: cover;         /* علشان الصورة متتمددش بشكل غلط */
-    border-radius: 50%;        /* صورة دائرية */
+    border-radius: 50%;        
     margin-top: 15px;
 }
 
@@ -94,15 +97,15 @@ h2 {
     font-size: 28px;
     color: #333;
     margin-bottom: 30px;
-    width: 100%; /* علشان تاخد صف لوحدها */
+    width: 100%; 
 }
 
 .purchase-container {
     text-align: center;
-    padding: 60px 20px; /* مسافة من فوق وتحت علشان النص مايلزقش */
+    padding: 60px 20px; 
     background-image: url('WhatsApp Image 2025-08-13 at 19.28.15_3afe6ec6.jpg');
-    background-size: cover;    /* تخلي الصورة تغطي الكونتينر */
-    background-position: center; /* توسيط الصورة */
+    background-size: cover;   
+    background-position: center; 
     background-repeat: no-repeat;
     color: rgb(205, 211, 203); 
 }
@@ -141,3 +144,17 @@ h2 {
 .service1, .service2, .service3{
   text-align: center;
 }
+
+.addTocart-btn {
+  color: rgb(255, 255, 255);
+  background: linear-gradient(to right, #b4e120, #7ca1a2);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 120px;
+  height: 25px;
+  border-radius: 5px;
+  font-weight: 550;
+  
+}
+
