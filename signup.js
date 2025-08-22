@@ -90,7 +90,9 @@ form.addEventListener('submit', function (e) {
     users.push(user);
     localStorage.setItem('users', JSON.stringify(users));
 
-    successMsg.style.display = 'block';
-    form.reset();
+    // successMsg.style.display = 'block';
+    // form.reset();
+
+      window.location.href='login.html';
   }
 });

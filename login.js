@@ -21,6 +21,7 @@ form.addEventListener('submit', function (e) {
 
   if (matchedUser) {
     alert('Login successful!');
+    localStorage.setItem('currentUser',JSON.stringify('matchedUser'));
     
     
     // تحويل حسب الدور

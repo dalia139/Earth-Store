@@ -162,3 +162,6 @@ function searchProduct() {
   renderTableProducts(filtered);
   renderProducts(filtered);
 }
+
+
+
