@@ -62,11 +62,22 @@ form.addEventListener('submit', function (e) {
     roleError.innerText = "Please select a role";
     roleError.style.display = 'block';
     valid = false;
-  } else if (role.value === 'admin' && !allowedAdminEmail.includes(emailValue)) {
-    roleError.innerText = "You are not authorized to register as Admin.";
-    roleError.style.display = 'block';
-    valid = false;
-  }
+  } else if (role.value === 'admin' && emailValue !== allowedAdminEmail) {
+  roleError.innerText = "You are not authorized to register as Admin.";
+  roleError.style.display = 'block';
+  valid = false;
+}
+
+else if (role.value !== 'admin' && emailValue === allowedAdminEmail) {
+  roleError.innerText = "This email is reserved for Admin only.";
+  roleError.style.display = 'block';
+  valid = false;
+}
+
+
+
+
+
 
   // All valid
   if (valid) {

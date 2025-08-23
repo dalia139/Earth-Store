@@ -136,151 +136,96 @@
       </div>
 
       <!-- Order Summary -->
-      <div class="order-summary">
-        <hr />
-        <div class="order-item">
-          <span>Subtotal:</span><span id="subtotal">$0</span>
-        </div>
-        <div class="order-item"><span>Shipping:</span><span>Free</span></div>
-        <hr />
-        <div class="order-item total">
-          <span>Total:</span><span id="total">$0</span>
-        </div>
+      <!-- مكان div.order-summary في Checkout -->
+<div class="order-summary">
+  <h3>Order Summary</h3>
+  <div id="cartItemsContainer"></div>
+  <hr />
+  <div class="order-item">
+    <span>Subtotal:</span><span id="subtotal">$0</span>
+  </div>
+  <div class="order-item"><span>Shipping:</span><span>Free</span></div>
+  <hr />
+  <div class="order-item total">
+    <span>Total:</span><span id="total">$0</span>
+  </div>
 
-        <div class="payment-methods">
-          <label><input type="radio" name="payment" value="Bank" /> Bank</label>
-          <label
-            ><input
-              type="radio"
-              name="payment"
-              value="Cash on delivery"
-              checked
-            />
-            Cash on delivery</label
-          >
-        </div>
+  <div class="payment-methods">
+    <label><input type="radio" name="payment" value="Bank" /> Bank</label>
+    <label><input type="radio" name="payment" value="Cash on delivery" checked /> Cash on delivery</label>
+  </div>
 
-        <button class="place-order" id="placeOrderBtn">Place Order</button>
-      </div>
+  <button class="place-order" id="placeOrderBtn">Place Order</button>
+</div>
+
     </div>
 
     <script>
-      document
-        .getElementById("placeOrderBtn")
-        .addEventListener("click", function () {
-          const firstName = document.getElementById("firstName");
-          const address = document.getElementById("address");
-          const city = document.getElementById("city");
-          const phone = document.getElementById("phone");
-          const email = document.getElementById("email");
+    
+window.addEventListener("DOMContentLoaded", () => {
+  const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+  const container = document.getElementById("cartItemsContainer");
+  let subtotal = 0;
 
-          if (
-            !firstName.value.trim() ||
-            !address.value.trim() ||
-            !city.value.trim() ||
-            !phone.value.trim() ||
-            !email.value.trim()
-          ) {
-            alert("Please fill all required fields.");
-            return;
-          }
+  cartItems.forEach(item => {
+    const itemSubtotal = Number(item.price) * Number(item.quantity);
+    subtotal += itemSubtotal;
 
-          const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
-          const items = cartItems.map((item) => ({
-            name: item.product,
-            qty: item.quantity,
-            price: parseFloat(item.price.replace("$", "")),
-            img: item.img,
-          }));
-
-          const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-          const selectedPayment =
-            (document.querySelector('input[name="payment"]:checked') || {})
-              .value || "Cash on delivery";
-
-          const order = {
-            id: "ORD-" + Date.now(),
-            customer: firstName.value.trim(),
-            items: items.map((i) => `${i.name} x${i.qty}`).join(", "),
-            price: "$" + total,
-            address: `${address.value.trim()}, ${city.value.trim()}`,
-            phone: phone.value.trim(),
-            email: email.value.trim(),
-            payment: selectedPayment,
-            deliveryTime: new Date().toLocaleString(),
-            itemsImages: items.map((i) => i.img),
-          };
-
-          const orders = JSON.parse(localStorage.getItem("orders") || "[]");
-          orders.push(order);
-          localStorage.setItem("orders", JSON.stringify(orders));
-
-          alert("Order Placed Successfully!");
-          window.location.href = "home.html";
-        });
-
-      window.addEventListener("load", function () {
-        let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
-        let orderSummary = document.querySelector(".order-summary");
-        let subtotal = 0;
-
-        cartItems.forEach((item) => {
-          subtotal += parseFloat(item.subtotal.replace("$", ""));
-
-          let div = document.createElement("div");
-          div.classList.add("order-item");
-          div.innerHTML = `
-      <img src="${item.img}" alt="${item.product}">
-      <span>${item.product}</span>
-      <span>${item.subtotal}</span>
+    const div = document.createElement("div");
+    div.classList.add("order-item");
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <span>${item.name} x${item.quantity}</span>
+      <span>$${itemSubtotal}</span>
     `;
-          orderSummary.insertBefore(div, orderSummary.querySelector("hr"));
-        });
+    container.appendChild(div);
+  });
 
-        document.getElementById("subtotal").innerText = "$" + subtotal;
-        document.getElementById("total").innerText = "$" + subtotal;
-      });
-    </script>
+  document.getElementById("subtotal").innerText = "$" + subtotal;
+  document.getElementById("total").innerText = "$" + subtotal;
+});
 
-    <div id="footer"></div>
-    <script>
-      fetch("footer.html")
-        .then((res) => res.text())
-        .then((data) => {
-          document.getElementById("footer").innerHTML = data;
-        });
-    </script>
-    <div id="cart-placeholder"></div>
+// زر Place Order
+document.getElementById("placeOrderBtn").addEventListener("click", () => {
+  const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+  if(cartItems.length === 0) return alert("Cart is empty!");
 
-    <script>
-      fetch("cart-panel.html")
-        .then((res) => res.text())
-        .then((data) => {
-          document.getElementById("cart-placeholder").innerHTML = data;
+  const firstName = document.getElementById("firstName").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const city = document.getElementById("city").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
 
-          // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
-          const openBtn = document.getElementById("openCart");
-          const closeBtn = document.getElementById("closeCart");
-          const cartPanel = document.getElementById("cartPanel");
+  if(!firstName || !address || !city || !phone || !email) {
+    return alert("Please fill all required fields.");
+  }
 
-          if (openBtn && closeBtn && cartPanel) {
-            openBtn.addEventListener("click", (e) => {
-              e.preventDefault();
-              cartPanel.classList.add("open");
-            });
+  const total = cartItems.reduce((sum, i) => sum + Number(i.price) * Number(i.quantity), 0);
+  const payment = document.querySelector('input[name="payment"]:checked').value;
 
-            closeBtn.addEventListener("click", () => {
-              cartPanel.classList.remove("open");
-            });
-          } else {
-            console.warn(
-              "عنصر من عناصر الكارت مش موجود: openCart, closeCart أو cartPanel"
-            );
-          }
-        })
-        .catch((err) => {
-          console.error("فشل تحميل cart-panel.html:", err);
-        });
+  const order = {
+    id: "ORD-" + Date.now(),
+    customer: firstName,
+    items: cartItems.map(i => `${i.name} x${i.quantity}`).join(", "),
+    price: "$" + total,
+    address: `${address}, ${city}`,
+    phone,
+    email,
+    payment,
+    deliveryTime: new Date().toLocaleString(),
+    itemsImages: cartItems.map(i => i.img)
+  };
+
+  const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+  orders.push(order);
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  localStorage.removeItem("cart"); // امسحي الكارت بعد الطلب
+  alert("Order Placed Successfully!");
+  window.location.href = "order.html";
+});
+</script>
+
     </script>
   </body>
 </html>

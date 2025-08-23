@@ -21,12 +21,12 @@ form.addEventListener('submit', function (e) {
 
   if (matchedUser) {
     alert('Login successful!');
-    localStorage.setItem('currentUser',JSON.stringify('matchedUser'));
+    localStorage.setItem("currentUser",JSON.stringify(matchedUser));
     
     
     // تحويل حسب الدور
     if (role === 'admin') {
-      window.location.href = 'admin-dashboard.html'; 
+      window.location.href = 'ad-dashboard.html'; 
     } else {
       window.location.href = 'home.html';
     }
