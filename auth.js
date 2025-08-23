@@ -1,25 +1,29 @@
 
+
 document.addEventListener("DOMContentLoaded", function () {
-  let logoutBtn = document.getElementById("logoutBtn");
 
-  // تحقق من حالة تسجيل الدخول
-  let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  // ===== حماية الصفحات =====
+  let currentUser = null;
+  try {
+    currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  } catch (e) {
+    localStorage.removeItem("currentUser");
+  }
 
-  if (!currentUser) {
-    // لو مفيش مستخدم → رجعه للـ login
+  if (!currentUser && !/login\.html$/i.test(location.pathname)) {
     window.location.href = "login.html";
-    return; // وقف الكود هنا
+    return;
   }
 
-  // لو المستخدم موجود → فعل زرار الـ Logout
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", function (e) {
-      e.preventDefault(); // يمنع الانتقال لـ #
-      localStorage.removeItem("currentUser"); // يمسح المستخدم
-      window.location.href = "login.html";    // يرجع للـ login
-    });
-  }
+  // ===== Event Delegation للـ Logout =====
+  document.addEventListener("click", function(e) {
+    const target = e.target;
+    // تحقق لو العنصر هو logoutBtn أو عنده class logoutBtn
+    if (target.id === "logoutBtn" || target.classList.contains("logoutBtn")) {
+      e.preventDefault();
+      localStorage.removeItem("currentUser");  // مسح المستخدم
+      window.location.href = "login.html";    // توجيه للـ login
+    }
+  });
+
 });
-
-
-

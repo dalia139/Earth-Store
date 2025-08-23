@@ -15,6 +15,7 @@
         .then((res) => res.text())
         .then((data) => {
           document.getElementById("navbarEarth").innerHTML = data;
+             
         });
     </script>
     <div class="container">
@@ -88,6 +89,8 @@
         .then((data) => {
           document.getElementById("cart-placeholder").innerHTML = data;
 
+
+
           // بعد ما نحط الكارت بانل في الصفحة، نفعّل الأحداث
           const openBtn = document.getElementById("openCart");
           const closeBtn = document.getElementById("closeCart");
@@ -115,6 +118,7 @@
 
     <script src="ad-dashboard.js"></script>
     <script src="auth.js"></script>
+   
 
   </body>
 </html>

@@ -1,17 +1,27 @@
-(function() {
-  const productList = document.getElementById("productList2");
-  const products = JSON.parse(localStorage.getItem("products")) || [];
 
-  function displayProducts() {
+// 
+(function () {
+  const productList = document.getElementById("productList2");
+  const categoryLinks = document.querySelectorAll(".catrgories a");
+  const searchInput = document.querySelector(".search-box input");
+
+  let products = JSON.parse(localStorage.getItem("products")) || [];
+
+  function displayProducts(filteredProducts) {
     if (!productList) return;
     productList.innerHTML = "";
 
-    products.forEach(p => {
+    if (filteredProducts.length === 0) {
+      productList.innerHTML = "<p style='grid-column:1/-1;text-align:center'>No products found.</p>";
+      return;
+    }
+
+    filteredProducts.forEach((p) => {
       const div = document.createElement("div");
       div.classList.add("product-card");
       div.innerHTML = `
         <img src="${p.image}" alt="${p.name}" />
-        <p class="category">ID: ${p.id}</p>
+        <p class="category">${p.category || "Uncategorized"}</p>
         <h3 class="name">${p.name}</h3>
         <p class="price">$${p.price}</p>
         <p class="desc">${p.description}</p>
@@ -28,19 +38,43 @@
   function addToCart(id, name, price, img) {
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
     let existing = cart.find(item => item.id === id);
-
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      cart.push({ id, name, price, img, quantity: 1 });
-    }
-
+    if (existing) existing.quantity += 1;
+    else cart.push({ id, name, price, img, quantity: 1 });
     localStorage.setItem("cart", JSON.stringify(cart));
-    // alert(`${name} تم إضافته إلى السلة 🛒`);
-
-
-    window.location.href="cart.html"
+    window.location.href = "cart.html";
   }
 
-  window.addEventListener("DOMContentLoaded", displayProducts);
+  // --------- Filter by category ---------
+  categoryLinks.forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      let categoryName = link.textContent.split(" ")[0]; // ياخد أول كلمة من النص
+      let filtered = products.filter(p => p.category === categoryName);
+      displayProducts(filtered);
+    });
+  });
+
+
+
+
+if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+      displayProducts(filtered);
+    });
+  }
+
+
+
+
+
+
+
+
+
+  // --------- Initial display ---------
+  window.addEventListener("DOMContentLoaded", () => displayProducts(products));
 })();
+
+ 
