@@ -1,5 +1,4 @@
 
-// 
 (function () {
   const productList = document.getElementById("productList2");
   const categoryLinks = document.querySelectorAll(".catrgories a");
@@ -10,7 +9,7 @@
   function displayProducts(filteredProducts) {
     if (!productList) return;
     productList.innerHTML = "";
-
+ 
     if (filteredProducts.length === 0) {
       productList.innerHTML = "<p style='grid-column:1/-1;text-align:center'>No products found.</p>";
       return;
@@ -64,12 +63,6 @@ if (searchInput) {
       displayProducts(filtered);
     });
   }
-
-
-
-
-
-
 
 
 

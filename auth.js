@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!currentUser && !/login\.html$/i.test(location.pathname)) {
     window.location.href = "login.html";
-    return;
+    return; 
   }
 
   // ===== Event Delegation للـ Logout =====
@@ -27,3 +27,4 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 });
+ 

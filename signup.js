@@ -76,13 +76,10 @@ else if (role.value !== 'admin' && emailValue === allowedAdminEmail) {
 
 
 
-
-
-
   // All valid
   if (valid) {
     let user = {
-      name: nameInput.value.trim(),
+      name: nameInput.value.trim(), 
       email: emailValue,
       password: password.value.trim(),
       role: role.value,
