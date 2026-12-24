@@ -10,9 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.removeItem("currentUser");
   }
 
-  if (!currentUser && !/login\.html$/i.test(location.pathname)) {
-    window.location.href = "login.html";
-    return; 
+  // Demo mode: a visitor browses as a guest instead of being sent to the login page.
+  if (!currentUser) {
+    if (/login\.html$/i.test(location.pathname)) return;
+    currentUser = { name: "Guest", email: "guest@demo.local", role: "customer", guest: true };
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
   }
 
   // ===== Event Delegation للـ Logout =====

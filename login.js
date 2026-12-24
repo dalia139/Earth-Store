@@ -35,3 +35,12 @@ form.addEventListener('submit', function (e) {
     alert('Invalid email, password, or role. Please try again.');
   }
 });
+
+// Demo entry: no account needed to look around the store.
+let guestBtn = document.getElementById('guestBtn');
+if (guestBtn) {
+  guestBtn.addEventListener('click', function () {
+    localStorage.setItem('currentUser', JSON.stringify({ name: 'Guest', email: 'guest@demo.local', role: 'customer', guest: true }));
+    window.location.href = 'home.html';
+  });
+}

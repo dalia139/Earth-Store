@@ -37,7 +37,7 @@ function renderTableProducts(list) {
       <tr>
         <td><img src="${p.image}" width="50px" hight="50px"/></td>
         <td>${p.id}</td>
-        <td>${p.name}</td>
+        <td>${(p.name || p.title)}</td>
         <td>${p.category}</td>
         <td>$${p.price}</td>
         <td>
@@ -57,9 +57,9 @@ function renderProducts(list) {
   list.forEach(p => {
     cardsContainer.innerHTML += `
       <div class="product-card">
-        <img src="${p.image}" alt="${p.name}" />
+        <img src="${p.image}" alt="${(p.name || p.title)}" />
         <p class="category"> ID: ${p.id}</p>
-        <h3 class="name">${p.name}</h3>
+        <h3 class="name">${(p.name || p.title)}</h3>
         <p class="price">$${p.price}</p>
         <p class="desc">${p.description}</p>
         <button class="addTocart-btn">Add to Cart</button>
@@ -79,9 +79,9 @@ function renderHome(list) {
   limitedList.forEach(p => {
     cardsContainer.innerHTML += `
       <div class="product-card">
-        <img src="${p.image}" alt="${p.name}" />
+        <img src="${p.image}" alt="${(p.name || p.title)}" />
         <p class="category"> ID: ${p.id}</p>
-        <h3 class="name">${p.name}</h3>
+        <h3 class="name">${(p.name || p.title)}</h3>
         <p class="price">$${p.price}</p>
         <p class="desc">${p.description}</p>
         <button class="addTocart-btn">Add to Cart</button>
@@ -127,7 +127,7 @@ function addProduct() {
 // تعديل منتج
 function editProduct(idx) {
   const p = products[idx];
-  document.getElementById("productName").value = p.name;
+  document.getElementById("productName").value = (p.name || p.title);
   document.getElementById("product_id").value = p.id;
   document.getElementById("categorytName").value = p.category;
   document.getElementById("productPrice").value = p.price;
@@ -158,7 +158,7 @@ function clearForm() {
 // بحث عن منتج
 function searchProduct() {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
-  const filtered = products.filter(p => p.name.toLowerCase().includes(q));
+  const filtered = products.filter(p => (p.name || p.title).toLowerCase().includes(q));
   renderTableProducts(filtered);
   renderProducts(filtered);
 }

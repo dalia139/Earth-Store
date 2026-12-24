@@ -19,9 +19,9 @@
       const div = document.createElement("div");
       div.classList.add("product-card");
       div.innerHTML = `
-        <img src="${p.image}" alt="${p.name}" />
+        <img src="${p.image}" alt="${(p.name || p.title)}" />
         <p class="category">${p.category || "Uncategorized"}</p>
-        <h3 class="name">${p.name}</h3>
+        <h3 class="name">${(p.name || p.title)}</h3>
         <p class="price">$${p.price}</p>
         <p class="desc">${p.description}</p>
         <button class="addTocart-btn">Add to Cart</button>
@@ -29,7 +29,7 @@
       productList.appendChild(div);
 
       div.querySelector(".addTocart-btn").addEventListener("click", () => {
-        addToCart(p.id, p.name, p.price, p.image);
+        addToCart(p.id, (p.name || p.title), p.price, p.image);
       });
     });
   }
@@ -40,7 +40,7 @@
     if (existing) existing.quantity += 1;
     else cart.push({ id, name, price, img, quantity: 1 });
     localStorage.setItem("cart", JSON.stringify(cart));
-    window.location.href = "cart.html";
+    window.location.href = "Cart.html";
   }
 
   // --------- Filter by category ---------
@@ -59,7 +59,7 @@
 if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       const query = e.target.value.trim().toLowerCase();
-      const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+      const filtered = products.filter(p => (p.name || p.title).toLowerCase().includes(query));
       displayProducts(filtered);
     });
   }
